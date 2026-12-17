@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="hl" data-fs="md" data-dens="cozy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#a6192e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Highlands HSD">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<link rel="manifest" href="manifest.json" id="pwaManifest">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="dns-prefetch" href="https://script.google.com">
+<title>Highlands · HSD</title>
+<script>try{var h=document.documentElement;h.dataset.theme=localStorage.th||"hl";h.lang=localStorage.lg||"vi"}catch(e){}</script>
+<style>
+:root{
+  --fs:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fh:var(--fs);
+  --r:12px;
+}
+
+/* ===== 10 GIAO DIỆN (THEMES) ===== */
+[data-theme=hl]{--bg:#f7f1ea;--sf:#ffffff;--sf2:#f1e8dd;--ink:#3a2218;--mut:#7a6a5d;--ln:#e4d9cc;--ac:#a6192e;--acx:#ffffff;--hd:#a6192e;--hdx:#ffffff;--ok:#1b7a46;--wn:#b45309;--bd:#c0182f;--op:#0369a1;--r:14px}
+[data-theme=night]{--bg:#16100d;--sf:#211814;--sf2:#2c211b;--ink:#f2e7db;--mut:#b09f90;--ln:#3a2c24;--ac:#e2a363;--acx:#1d120a;--hd:#211814;--hdx:#f2e7db;--ok:#7fd49a;--wn:#f2b24c;--bd:#ff8087;--op:#38bdf8;--r:10px;color-scheme:dark}
+[data-theme=fresh]{--bg:#edf3ee;--sf:#ffffff;--sf2:#e2ece4;--ink:#1d3326;--mut:#5d7766;--ln:#cfdcd2;--ac:#2d6e4e;--acx:#ffffff;--hd:#1d3326;--hdx:#eaf5ee;--ok:#2d6e4e;--wn:#a35f00;--bd:#b3261e;--op:#0284c7;--r:6px;--fh:Georgia,"Times New Roman",serif}
+[data-theme=ocean]{--bg:#f0f6fc;--sf:#ffffff;--sf2:#e1eef9;--ink:#0f2942;--mut:#53708d;--ln:#c8dff2;--ac:#0284c7;--acx:#ffffff;--hd:#0369a1;--hdx:#ffffff;--ok:#0d9488;--wn:#d97706;--bd:#e11d48;--op:#6366f1;--r:12px}
+[data-theme=lavender]{--bg:#f6f4fb;--sf:#ffffff;--sf2:#ece7f8;--ink:#2b1e4a;--mut:#6e5e94;--ln:#dcd4f0;--ac:#7c3aed;--acx:#ffffff;--hd:#5b21b6;--hdx:#ffffff;--ok:#15803d;--wn:#d97706;--bd:#dc2626;--op:#0284c7;--r:16px}
+[data-theme=midnight]{--bg:#0b1120;--sf:#131c31;--sf2:#1e293b;--ink:#f1f5f9;--mut:#94a3b8;--ln:#293548;--ac:#38bdf8;--acx:#090d16;--hd:#0f172a;--hdx:#f8fafc;--ok:#34d399;--wn:#fbbf24;--bd:#fb7185;--op:#a78bfa;--r:10px;color-scheme:dark}
+[data-theme=sunset]{--bg:#fff7ed;--sf:#ffffff;--sf2:#ffedd5;--ink:#431407;--mut:#8c4a32;--ln:#fed7aa;--ac:#ea580c;--acx:#ffffff;--hd:#c2410c;--hdx:#ffffff;--ok:#16a34a;--wn:#ca8a04;--bd:#dc2626;--op:#0284c7;--r:14px}
+[data-theme=rose]{--bg:#fff1f2;--sf:#ffffff;--sf2:#ffe4e6;--ink:#4c0519;--mut:#88394f;--ln:#fecdd3;--ac:#e11d48;--acx:#ffffff;--hd:#be123c;--hdx:#ffffff;--ok:#15803d;--wn:#b45309;--bd:#9f1239;--op:#0369a1;--r:18px}
+[data-theme=nordic]{--bg:#f4f5f7;--sf:#ffffff;--sf2:#e5e7eb;--ink:#111827;--mut:#6b7280;--ln:#d1d5db;--ac:#374151;--acx:#ffffff;--hd:#1f2937;--hdx:#f9fafb;--ok:#059669;--wn:#d97706;--bd:#dc2626;--op:#2563eb;--r:4px}
+[data-theme=cyber]{--bg:#09090b;--sf:#141418;--sf2:#202026;--ink:#fafafa;--mut:#a1a1aa;--ln:#2e2e36;--ac:#f43f5e;--acx:#ffffff;--hd:#18181b;--hdx:#f43f5e;--ok:#10b981;--wn:#f59e0b;--bd:#ef4444;--op:#38bdf8;--r:8px;color-scheme:dark}
+
+/* ===== BASE & FONT SCALE ===== */
+html{font-size:15px}
+html[data-fs=sm]{font-size:13px}
+html[data-fs=md]{font-size:15px}
+html[data-fs=lg]{font-size:17.5px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 var(--fs);transition:background-color .2s,color .2s}
+button,input,select{font:inherit;color:inherit}
+select{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hide{display:none!important}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== HEADER & SYNC BADGE ===== */
+header{position:sticky;top:0;z-index:20;background:var(--hd);color:var(--hdx);box-shadow:0 2px 10px rgba(0,0,0,.12);padding-top:env(safe-area-inset-top,0px)}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+h1{margin:0;font:700 1.15rem var(--fh);letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.ti{font-weight:600;margin-top:2px;font-size:.92rem}
+#sub{font-size:.78rem;opacity:.85}
+.bar,.bs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:600;background:rgba(255,255,255,.16);color:inherit}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sf);cursor:pointer;font-weight:600;transition:all .15s}
+.btn:hover{filter:brightness(.96)}
+.btn.pri{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.hd{background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.25)}
+.btn.hd:hover{background:rgba(255,255,255,.2)}
+.btn.sq{padding:0;width:38px;position:relative}
+.btn.dg{color:var(--bd);border-color:color-mix(in srgb,var(--bd) 35%,var(--ln))}
+.btn.dg:hover{background:color-mix(in srgb,var(--bd) 10%,var(--sf))}
+.btn.op{color:var(--op);border-color:color-mix(in srgb,var(--op) 40%,var(--ln));background:color-mix(in srgb,var(--op) 6%,var(--sf))}
+.btn.op:hover{background:color-mix(in srgb,var(--op) 14%,var(--sf))}
+.btn.sm{min-height:32px;padding:0 10px;font-size:.82rem}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ===== ADMIN DM ALERT BANNER ===== */
+.dm-banner{margin-top:16px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--ln);border-inline-start:5px solid var(--wn);background:color-mix(in srgb,var(--wn) 9%,var(--sf));box-shadow:0 4px 14px rgba(0,0,0,.05);display:grid;gap:10px}
+.dm-banner.is-danger{border-inline-start-color:var(--bd);border-color:color-mix(in srgb,var(--bd) 35%,var(--ln));background:color-mix(in srgb,var(--bd) 8%,var(--sf))}
+.dm-banner.is-info{border-inline-start-color:var(--op);border-color:color-mix(in srgb,var(--op) 35%,var(--ln));background:color-mix(in srgb,var(--op) 7%,var(--sf))}
+.dm-banner-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dm-banner-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.98rem;color:var(--wn)}
+.dm-banner.is-danger .dm-banner-title{color:var(--bd)}
+.dm-banner.is-info .dm-banner-title{color:var(--op)}
+.dm-banner-body{font-size:.86rem;line-height:1.45}
+.dm-banner-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dm-store-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:.76rem;font-weight:700;background:var(--sf);border:1px solid var(--ln);cursor:pointer;transition:all .15s}
+.dm-store-pill:hover{border-color:var(--ac);transform:translateY(-1px)}
+.dm-store-pill.exp{border-color:color-mix(in srgb,var(--bd) 45%,var(--ln));color:var(--bd)}
+.dm-store-pill.soon{border-color:color-mix(in srgb,var(--wn) 45%,var(--ln));color:var(--wn)}
+
+/* ===== BELL & NOTIF PANEL ===== */
+.bell-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:.68rem;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--hd);animation:popIn .25s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes bellShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+#btnBell.has-new svg{animation:bellShake .9s ease-in-out}
+.notif-wrap{position:relative}
+.notif-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(380px,calc(100vw - 24px));max-height:460px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.22);display:flex;flex-direction:column;z-index:50;overflow:hidden}
+.notif-hd{padding:12px 14px;border-bottom:1px solid var(--ln);background:var(--sf2);display:flex;align-items:center;justify-content:space-between}
+.notif-hd h3{margin:0;font-size:.92rem;font-weight:700}
+.notif-list{overflow-y:auto;max-height:360px;padding:8px;display:grid;gap:6px}
+.notif-item{padding:10px 12px;border-radius:calc(var(--r) - 2px);border:1px solid var(--ln);background:var(--bg);display:grid;gap:4px;font-size:.84rem;position:relative;border-left:4px solid var(--nc,var(--ac))}
+.notif-item.type-exp{--nc:var(--bd);background:color-mix(in srgb,var(--bd) 6%,var(--sf))}
+.notif-item.type-soon{--nc:var(--wn);background:color-mix(in srgb,var(--wn) 6%,var(--sf))}
+.notif-item.type-add{--nc:var(--ok)}
+.notif-item.type-open{--nc:var(--op)}
+.notif-item.type-del{--nc:var(--mut)}
+.notif-meta{display:flex;justify-content:space-between;font-size:.73rem;color:var(--mut)}
+.notif-empty{padding:28px 16px;text-align:center;color:var(--mut);font-size:.85rem}
+
+/* ===== APP-STYLE NOTIFICATION STACK ===== */
+#anst{position:fixed;z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:calc(100vw - 24px)}
+#anst[data-pos=tr]{top:12px;right:12px;align-items:flex-end}
+#anst[data-pos=tc]{top:12px;left:50%;transform:translateX(-50%);align-items:center}
+#anst[data-pos=br]{bottom:12px;right:12px;align-items:flex-end;flex-direction:column-reverse}
+#anst[data-pos=bl]{bottom:12px;left:12px;align-items:flex-start;flex-direction:column-reverse}
+.appnotif{pointer-events:auto;width:min(400px,calc(100vw - 24px));display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-shadow:0 10px 28px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);transform:translateY(-16px);opacity:0;transition:transform .28s cubic-bezier(.175,.885,.32,1.275),opacity .2s;position:relative;overflow:hidden}
+#anst[data-pos=br] .appnotif,#anst[data-pos=bl] .appnotif{transform:translateY(16px)}
+.appnotif.in{transform:translateY(0)!important;opacity:1}
+.appnotif.out{transform:translateY(-16px);opacity:0}
+.appnotif::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.appnotif.type-success::before{background:var(--ok)}
+.appnotif.type-warn::before{background:var(--wn)}
+.appnotif.type-error::before{background:var(--bd)}
+.an-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);flex:none}
+.appnotif.type-success .an-ic{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.appnotif.type-warn .an-ic{background:color-mix(in srgb,var(--wn) 14%,transparent);color:var(--wn)}
+.appnotif.type-error .an-ic{background:color-mix(in srgb,var(--bd) 14%,transparent);color:var(--bd)}
+.an-ic svg{width:17px;height:17px}
+.an-body{flex:1;min-width:0}
+.an-title{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.an-text{font-size:.82rem;color:var(--mut);line-height:1.4;overflow-wrap:anywhere}
+.an-time{font-size:.7rem;color:var(--mut);opacity:.8;margin-top:4px}
+.an-x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:1.15rem;padding:2px 4px;line-height:1;flex:none;border-radius:6px}
+.an-x:hover{color:var(--ink);background:var(--sf2)}
+
+/* ===== CARDS & INTERACTIVE KPI GRID ===== */
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.k-card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:13px 15px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;text-align:left}
+.k-card:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.k-card.active{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 20%,transparent)}
+.k-card b{display:block;font:700 1.85rem/1.1 var(--fh);margin-bottom:3px}
+.k-card span{font-size:.8rem;color:var(--mut);font-weight:600;display:block}
+.k-card small{font-size:.72rem;color:var(--mut);opacity:.85;display:block;margin-top:2px}
+.k-card.op2 b{color:var(--op)}
+.k-card.w2 b{color:var(--wn)}
+.k-card.b2 b{color:var(--bd)}
+
+/* ===== MODE SWITCHER (NGUYÊN KIỆN VS ĐÃ KHUI) ===== */
+.mode-switch{display:inline-flex;background:var(--bg);border:1px solid var(--ln);border-radius:99px;padding:3px;gap:4px;margin-bottom:14px}
+.mode-switch button{border:0;background:transparent;padding:6px 14px;border-radius:99px;font-size:.84rem;font-weight:700;cursor:pointer;color:var(--mut);display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.mode-switch button[aria-pressed=true]{background:var(--ac);color:var(--acx);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.mode-switch button[data-mode=opened][aria-pressed=true]{background:var(--op);color:#fff}
+
+/* ===== FORM & SECONDARY SHELF-LIFE PRESETS ===== */
+label{display:grid;gap:4px;font-size:.8rem;font-weight:600;color:var(--mut)}
+input{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg)}
+.f{display:grid;grid-template-columns:1.8fr 1.2fr 0.85fr 84px auto;gap:10px;align-items:end}
+.opened-box{margin-top:12px;padding:12px;border-radius:calc(var(--r) - 2px);background:color-mix(in srgb,var(--op) 7%,var(--bg));border:1px dashed color-mix(in srgb,var(--op) 40%,var(--ln));display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:start}
+.dt-pair{display:grid;grid-template-columns:1.35fr 1fr;gap:6px}
+.preset-group{display:grid;gap:6px;margin-top:4px}
+.preset-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.preset-lbl{font-size:.72rem;font-weight:700;color:var(--mut);min-width:44px}
+.preset-pill{min-height:28px;padding:0 9px;border:1px solid var(--ln);border-radius:99px;background:var(--sf);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .12s}
+.preset-pill:hover{border-color:var(--op);color:var(--op)}
+.preset-pill.hr{border-color:color-mix(in srgb,var(--wn) 35%,var(--ln));color:var(--wn)}
+.preset-pill.hr:hover{border-color:var(--wn);background:color-mix(in srgb,var(--wn) 10%,var(--sf))}
+.preset-pill.active{background:var(--op);color:#fff;border-color:var(--op)}
+.preset-pill.hr.active{background:var(--wn);color:#fff;border-color:var(--wn)}
+.date-row{display:flex;gap:6px;align-items:stretch}
+.date-row input{flex:1;min-width:0}
+.date-row .btn{flex:none}
+.hr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hr h2{margin:0;font:700 1.05rem var(--fh)}
+
+/* ===== TYPE TABS & TOOLS ROW ===== */
+.type-tabs{display:flex;gap:6px;border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:12px;overflow-x:auto}
+.type-tab{min-height:36px;padding:0 14px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg);cursor:pointer;font-weight:700;font-size:.84rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:all .15s}
+.type-tab[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.type-tab[data-type=opened][aria-pressed=true]{background:var(--op);color:#fff;border-color:var(--op)}
+.tab-cnt{padding:1px 7px;border-radius:99px;font-size:.74rem;background:rgba(128,128,128,.16)}
+.type-tab[aria-pressed=true] .tab-cnt{background:rgba(255,255,255,.24);color:inherit}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search-box{flex:1 1 200px;position:relative}
+.search-box input{padding-left:36px}
+.search-box::before{content:"";position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);background:currentColor;opacity:.4;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.5' y2='16.5'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.5' y2='16.5'/></svg>") center/contain no-repeat}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:32px;padding:0 12px;border:1px solid var(--ln);border-radius:99px;background:var(--sf);cursor:pointer;font-weight:600;font-size:.82rem;transition:all .15s}
+.chip:hover{background:var(--sf2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+.batch-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:color-mix(in srgb,var(--ac) 8%,var(--sf));border:1px dashed color-mix(in srgb,var(--ac) 45%,var(--ln));border-radius:var(--r);margin-bottom:12px;font-size:.85rem;font-weight:600}
+.batch-bar .bs{margin-left:auto}
+
+/* ===== TABLE & BADGES ===== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--ln);border-radius:var(--r)}
+.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
+.tbl th{background:var(--sf2);color:var(--mut);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap;position:relative}
+.tbl th[data-sort]{cursor:pointer;user-select:none;padding-right:24px}
+.tbl th[data-sort]::after{content:"↕";position:absolute;right:8px;opacity:.35;font-size:.85em}
+.tbl th[data-sort].asc::after{content:"↑";opacity:.95;color:var(--ac)}
+.tbl th[data-sort].desc::after{content:"↓";opacity:.95;color:var(--ac)}
+.tbl th:hover{color:var(--ink)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr{background:var(--sf);transition:background .15s}
+.tbl tbody tr:hover{background:var(--sf2)}
+.tbl tbody tr.row-exp{background:color-mix(in srgb,var(--bd) 8%,var(--sf))}
+.tbl tbody tr.row-soon{background:color-mix(in srgb,var(--wn) 8%,var(--sf))}
+.tbl tbody tr.is-sel{background:color-mix(in srgb,var(--ac) 10%,var(--sf))!important}
+.tbl td.col-chk{width:36px;padding-right:0}
+.tbl input[type=checkbox]{width:18px;height:18px;accent-color:var(--ac);cursor:pointer;min-height:0;padding:0}
+.tbl td.col-name{min-width:200px}
+.prod-title{font-weight:700;display:block;line-height:1.3}
+.prod-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.pkg-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700}
+.pkg-badge.sealed{background:var(--sf2);color:var(--mut)}
+.pkg-badge.opened{background:color-mix(in srgb,var(--op) 14%,transparent);color:var(--op)}
+.act-hint{font-size:.74rem;color:var(--mut)}
+.tbl td.col-exp{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:.85rem}
+.exp-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;background:var(--bg);border:1px solid var(--ln)}
+.time-tag{background:color-mix(in srgb,var(--op) 14%,transparent);color:var(--op);padding:1px 5px;border-radius:4px;font-size:.76rem;font-weight:700}
+.row-exp .exp-pill{border-color:color-mix(in srgb,var(--bd) 45%,var(--ln));color:var(--bd)}
+.row-soon .exp-pill{border-color:color-mix(in srgb,var(--wn) 45%,var(--ln));color:var(--wn)}
+.row-actions{display:inline-flex;gap:6px;align-items:center;justify-content:flex-end}
+
+/* ===== STATUS BADGE ===== */
+.st-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.row-exp .st-badge{background:color-mix(in srgb,var(--bd) 15%,transparent);color:var(--bd)}
+.row-soon .st-badge{background:color-mix(in srgb,var(--wn) 16%,transparent);color:var(--wn)}
+
+/* ===== ADMIN LISTS ===== */
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--ln);border-inline-start:4px solid var(--c,var(--ok));border-radius:var(--r);background:var(--sf)}
+.it .m{flex:1 1 180px;min-width:0}.it .m b{display:block;overflow-wrap:anywhere}.it small,.mu{color:var(--mut)}
+.s-b{--c:var(--bd)}.s-w{--c:var(--wn)}.s-i{--c:var(--mut)}
+
+/* ===== QTY CONTROL ===== */
+.q{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:99px;background:var(--bg)}
+.q button{width:30px;height:30px;border:0;background:none;cursor:pointer;font-size:1.05rem;font-weight:700}
+.q input{width:40px;min-height:30px;border:0;background:none;text-align:center;padding:0;font-weight:700}
+
+.nm{min-width:44px;text-align:center;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--sf2);font-size:.82rem}
+.nm.op{color:var(--op)}.nm.w{color:var(--wn)}.nm.b{color:var(--bd)}.nm small{font-weight:500}
+.pg{height:5px;width:100px;background:var(--sf2);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ac)}
+.tb{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tb button{min-height:38px;padding:0 16px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sf);cursor:pointer;font-weight:600;white-space:nowrap}
+.tb [aria-selected=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.em{padding:28px;text-align:center;color:var(--mut)}
+.lg{max-width:400px;margin:12vh auto 0;display:grid;gap:14px}.lg h1{color:var(--ac);font-size:1.6rem}.lg p{margin:0}
+.fab{position:fixed;top:12px;inset-inline-end:12px}
+
+/* ===== DIALOGS ===== */
+dialog{border:1px solid var(--ln);border-radius:var(--r);background:var(--sf);color:var(--ink);padding:20px;width:min(540px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+.lb{margin:14px 0 8px;font-size:.8rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.lb:first-child{margin-top:0}
+
+/* ===== SETTINGS TABS ===== */
+.set-tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--ln);padding-bottom:10px}
+.set-tabs button{flex:1;padding:8px 10px;border:1px solid var(--ln);border-radius:calc(var(--r) - 2px);background:var(--bg);cursor:pointer;font-weight:600;font-size:.85rem}
+.set-tabs button[aria-selected=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+
+/* ===== 10 THEMES GRID ===== */
+.op{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:280px;overflow-y:auto;padding:2px}
+.op.two{grid-template-columns:1fr 1fr}
+.op button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:calc(var(--r) - 2px);background:var(--bg);cursor:pointer;font-weight:600;font-size:.84rem;text-align:left}
+.op button[aria-pressed=true]{outline:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
+.sw{display:inline-block;width:24px;height:24px;border-radius:6px;flex:none;border:1px solid rgba(128,128,128,.3)}
+
+/* ===== TOGGLES & SEG ===== */
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:.9rem;font-weight:600}
+.sw-row:last-child{border:0}
+.toggle{position:relative;width:46px;height:26px;flex:none;display:block}
+.toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;min-height:0}
+.toggle span{position:absolute;inset:0;background:var(--ln);border-radius:99px;transition:background .2s}
+.toggle span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.toggle input:checked + span{background:var(--ac)}
+.toggle input:checked + span::after{transform:translateX(20px)}
+.seg{display:flex;gap:6px;margin-top:4px}
+.seg button{flex:1;min-height:36px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg);cursor:pointer;font-weight:600;font-size:.85rem}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+
+/* ===== EXPIRED & OPEN-PACKAGE MODALS ===== */
+#expDlg{width:min(540px,calc(100% - 24px));border-top:5px solid var(--bd)}
+@keyframes alarmBorderPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55),0 20px 50px rgba(0,0,0,.35)}
+  50%{box-shadow:0 0 0 8px rgba(220,38,38,.18),0 20px 50px rgba(0,0,0,.4)}
+}
+#expDlg.is-ringing{animation:alarmBorderPulse 1.1s infinite}
+.exp-hd{display:flex;align-items:center;gap:10px;color:var(--bd);margin-bottom:8px}
+.exp-hd h2{margin:0;font-size:1.15rem}
+.exp-list{display:grid;gap:8px;max-height:320px;overflow-y:auto;margin:14px 0;padding-right:2px}
+.exp-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:calc(var(--r) - 2px);border:1px solid color-mix(in srgb,var(--bd) 35%,var(--ln));background:color-mix(in srgb,var(--bd) 6%,var(--sf))}
+.exp-card b{display:block;font-size:.92rem}
+.exp-card small{color:var(--bd);font-weight:600}
+.exp-actions{display:flex;gap:6px;flex-shrink:0}
+
+#openPkgDlg{border-top:5px solid var(--op)}
+.manual-exp-box{margin-top:14px;padding:12px;border-radius:var(--r);background:color-mix(in srgb,var(--op) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--op) 32%,var(--ln))}
+
+/* ===== CAMERA DIALOG ===== */
+#camDlg{width:min(520px,calc(100% - 24px))}
+.cam-wrap{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/3;margin:12px 0}
+.cam-wrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.cam-frame{position:absolute;inset:14% 6%;border:2px dashed rgba(255,255,255,.75);border-radius:12px;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.18)}
+.cam-status{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.82rem;font-weight:600;min-height:32px}
+.cam-status.ok{background:linear-gradient(transparent,rgba(27,122,70,.9))}
+.cam-status.err{background:linear-gradient(transparent,rgba(192,24,47,.9))}
+
+/* ===== COMPACT DENSITY ===== */
+html[data-dens=compact] .tbl th{padding:7px 10px}
+html[data-dens=compact] .tbl td{padding:7px 10px}
+html[data-dens=compact] .c{padding:12px;margin-bottom:10px}
+html[data-dens=compact] .k-card{padding:10px 12px}
+html[data-dens=compact] .k-card b{font-size:1.45rem}
+html[data-dens=compact] .it{padding:8px 12px;gap:8px 10px}
+html[data-dens=compact] .notif-item{padding:8px 10px}
+html[data-dens=compact] .q button{height:26px;width:26px;font-size:.9rem}
+html[data-dens=compact] .q input{min-height:26px}
+html[data-dens=compact] .btn{min-height:34px}
+html[data-dens=compact] .btn.sm{min-height:28px}
+
+footer.copy{text-align:center;color:var(--mut);font-size:.78rem;padding:24px 16px 10px;line-height:1.5}
+footer.copy b{color:var(--ink);font-weight:700}
+
+/* ===== MOBILE RESPONSIVE CARD TABLE ===== */
+@media(max-width:740px){
+  .k{grid-template-columns:1fr 1fr;gap:8px}
+  .f{grid-template-columns:1fr 1fr}
+  .f .n,.f .b{grid-column:1/-1}
+  .opened-box{grid-template-columns:1fr}
+  .op{grid-template-columns:1fr}
+  .set-tabs button{font-size:.78rem;padding:7px 6px}
+  .batch-bar .bs{margin-left:0;width:100%}
+
+  .tbl-wrap{border:0;background:transparent;overflow:visible}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tbody{display:grid;gap:10px}
+  .tbl tbody tr{border:1px solid var(--ln);border-radius:var(--r);padding:12px;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+  .tbl td{border:0;padding:0}
+  .tbl td.col-chk{position:absolute;top:12px;right:12px;width:auto}
+  .tbl td.col-name{padding-right:28px;margin-bottom:8px}
+  .tbl td.col-exp{display:inline-block;width:auto;margin-right:8px;margin-bottom:8px}
+  .tbl td.col-st{display:inline-block;width:auto;margin-bottom:8px}
+  .tbl td.col-qty{display:inline-flex;align-items:center;margin-top:4px}
+  .tbl td.col-act{float:right;margin-top:4px}
+}
+</style>
+</head>
+<body>
+<svg hidden>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 13h7M9 17h5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+</svg>
+
+<!-- APP-STYLE NOTIFICATION STACK -->
+<div id="anst" role="status" aria-live="polite" data-pos="tr"></div>
+
+<!-- DIALOG CÀI ĐẶT -->
+<dialog id="dlg">
+  <h2 data-i="set" style="margin:0 0 14px;font:700 1.15rem var(--fh)"></h2>
+  <div class="set-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-stab="look" data-i="setLook"></button>
+    <button role="tab" aria-selected="false" data-stab="notif" data-i="setNotif"></button>
+    <button role="tab" aria-selected="false" data-stab="adv" data-i="setAdv"></button>
+  </div>
+
+  <!-- Tab: Giao diện -->
+  <div class="set-pane" id="st-look">
+    <p class="lb" data-i="theme"></p>
+    <div class="op themes">
+      <button data-act="th" data-th="hl"><i class="sw" style="background:linear-gradient(135deg,#a6192e 50%,#f7f1ea 50%)"></i>Highlands</button>
+      <button data-act="th" data-th="night"><i class="sw" style="background:linear-gradient(135deg,#16100d 50%,#e2a363 50%)"></i>Espresso</button>
+      <button data-act="th" data-th="fresh"><i class="sw" style="background:linear-gradient(135deg,#2d6e4e 50%,#edf3ee 50%)"></i>Matcha</button>
+      <button data-act="th" data-th="ocean"><i class="sw" style="background:linear-gradient(135deg,#0284c7 50%,#f0f6fc 50%)"></i>Ocean</button>
+      <button data-act="th" data-th="lavender"><i class="sw" style="background:linear-gradient(135deg,#7c3aed 50%,#f6f4fb 50%)"></i>Lavender</button>
+      <button data-act="th" data-th="midnight"><i class="sw" style="background:linear-gradient(135deg,#0b1120 50%,#38bdf8 50%)"></i>Midnight</button>
+      <button data-act="th" data-th="sunset"><i class="sw" style="background:linear-gradient(135deg,#ea580c 50%,#fff7ed 50%)"></i>Sunset</button>
+      <button data-act="th" data-th="rose"><i class="sw" style="background:linear-gradient(135deg,#e11d48 50%,#fff1f2 50%)"></i>Rose</button>
+      <button data-act="th" data-th="nordic"><i class="sw" style="background:linear-gradient(135deg,#374151 50%,#f4f5f7 50%)"></i>Nordic</button>
+      <button data-act="th" data-th="cyber"><i class="sw" style="background:linear-gradient(135deg,#09090b 50%,#f43f5e 50%)"></i>Cyberpunk</button>
+    </div>
+    <p class="lb" data-i="lang"></p>
+    <div class="op two">
+      <button data-act="lg" data-lg="vi">Tiếng Việt</button>
+      <button data-act="lg" data-lg="en">English</button>
+    </div>
+  </div>
+
+  <!-- Tab: Thông báo & Âm thanh -->
+  <div class="set-pane hide" id="st-notif">
+    <div class="sw-row"><span data-i="notifSound"></span><label class="toggle"><input type="checkbox" data-pref="sound"><span></span></label></div>
+    <div class="sw-row"><span data-i="notifVibrate"></span><label class="toggle"><input type="checkbox" data-pref="vibrate"><span></span></label></div>
+
+    <p class="lb" data-i="soundStyleLbl"></p>
+    <select data-pref="soundType" id="selSoundType">
+      <option value="bell" data-i="sndBell"></option>
+      <option value="chime" data-i="sndChime"></option>
+      <option value="digital" data-i="sndDigital"></option>
+      <option value="siren" data-i="sndSiren"></option>
+      <option value="custom" data-i="sndCustom"></option>
+    </select>
+
+    <div id="customAudioBox" class="hide" style="margin-top:8px;padding:10px;border:1px dashed var(--ln);border-radius:var(--r);background:var(--bg)">
+      <input type="file" id="customAudioFile" accept="audio/*" style="padding:6px;min-height:auto">
+      <small class="mu" id="customAudioName" style="display:block;margin-top:4px"></small>
+    </div>
+
+    <p class="lb" data-i="soundVolLbl"></p>
+    <select data-pref="soundVol">
+      <option value="0.25" data-i="volLow"></option>
+      <option value="0.55" data-i="volMed"></option>
+      <option value="0.95" data-i="volHigh"></option>
+    </select>
+
+    <p class="lb" data-i="expAlarmLbl"></p>
+    <select data-pref="expAlarmMode">
+      <option value="5" data-i="alarm5s"></option>
+      <option value="10" data-i="alarm10s"></option>
+      <option value="loop" data-i="alarmLoop"></option>
+      <option value="off" data-i="alarmOff"></option>
+    </select>
+
+    <p class="lb" data-i="notifDur"></p>
+    <select data-pref="dur">
+      <option value="2000" data-i="durShort"></option>
+      <option value="3500" data-i="durMed"></option>
+      <option value="5000" data-i="durLong"></option>
+      <option value="8000" data-i="durXLong"></option>
+    </select>
+
+    <p class="lb" data-i="notifPos"></p>
+    <select data-pref="pos">
+      <option value="tr" data-i="posTR"></option>
+      <option value="tc" data-i="posTC"></option>
+      <option value="br" data-i="posBR"></option>
+      <option value="bl" data-i="posBL"></option>
+    </select>
+
+    <div class="sw-row" style="margin-top:8px">
+      <div>
+        <span data-i="sysNotifLbl"></span>
+        <small class="mu" id="sysNotifState" style="display:block;font-weight:400;font-size:.75rem"></small>
+      </div>
+      <button type="button" class="btn sm pri" id="btnReqSysNotif" data-act="reqSysNotif" data-i="reqSysNotifBtn"></button>
+    </div>
+    <div class="sw-row">
+      <div>
+        <span data-i="bgKeepAliveLbl"></span>
+        <small class="mu" style="display:block;font-weight:400;font-size:.75rem" data-i="bgKeepAliveSub"></small>
+      </div>
+      <label class="toggle"><input type="checkbox" data-pref="bgKeepAlive"><span></span></label>
+    </div>
+
+    <div class="bs" style="margin-top:14px">
+      <button class="btn" data-act="testNotif" style="flex:1">
+        <svg class="i"><use href="#i-bell"/></svg><span data-i="testNotif"></span>
+      </button>
+      <button class="btn dg" data-act="testExpAlarm" style="flex:1">
+        <svg class="i"><use href="#i-alert"/></svg><span data-i="testAlarmBtn"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab: Nâng cao -->
+  <div class="set-pane hide" id="st-adv">
+    <p class="lb" data-i="fontSize"></p>
+    <div class="seg">
+      <button data-pref-btn="fs" data-val="sm" data-i="fsSm"></button>
+      <button data-pref-btn="fs" data-val="md" data-i="fsMd"></button>
+      <button data-pref-btn="fs" data-val="lg" data-i="fsLg"></button>
+    </div>
+    <p class="lb" data-i="density"></p>
+    <div class="seg">
+      <button data-pref-btn="dens" data-val="cozy" data-i="dCozy"></button>
+      <button data-pref-btn="dens" data-val="compact" data-i="dCompact"></button>
+    </div>
+    <div class="sw-row" style="margin-top:14px"><span data-i="autoRefresh"></span><label class="toggle"><input type="checkbox" data-pref="autoRefresh"><span></span></label></div>
+    <p class="lb" data-i="refreshInterval"></p>
+    <select data-pref="autoRefreshSec">
+      <option value="30">30s</option>
+      <option value="60">60s</option>
+      <option value="120">2 min</option>
+      <option value="300">5 min</option>
+    </select>
+    <div class="sw-row" style="margin-top:14px"><span data-i="confirmDelPref"></span><label class="toggle"><input type="checkbox" data-pref="confirmDel"><span></span></label></div>
+    <p class="mu" style="margin-top:16px;font-size:.78rem;line-height:1.5" data-i="kbHelp"></p>
+  </div>
+
+  <button class="btn pri" data-act="cl" data-i="done" style="width:100%;margin-top:18px"></button>
+</dialog>
+
+<!-- POPUP KHUI BAO BÌ -->
+<dialog id="openPkgDlg">
+  <div style="display:flex;align-items:center;gap:10px;color:var(--op);margin-bottom:6px">
+    <svg class="i" style="width:22px;height:22px"><use href="#i-unlock"/></svg>
+    <h2 style="margin:0;font:700 1.15rem var(--fh)" data-i="openModalT"></h2>
+  </div>
+  <p style="margin:0 0 12px;font-weight:700;font-size:.95rem" id="opProdName"></p>
+
+  <div style="display:grid;grid-template-columns:110px 1fr;gap:10px">
+    <label><span data-i="openQtyLbl"></span><input id="opQtyInput" type="number" min="1" value="1" inputmode="numeric"></label>
+    <label><span data-i="openedAtLbl"></span>
+      <div class="dt-pair">
+        <input id="opOpenDate" type="date">
+        <input id="opOpenTime" type="time">
+      </div>
+    </label>
+  </div>
+
+  <p class="lb" data-i="quickShelfLbl"></p>
+  <div class="preset-group" id="opModalPresets">
+    <div class="preset-row">
+      <span class="preset-lbl" data-i="byHour"></span>
+      <button type="button" class="preset-pill hr" data-ohours="2">+2h</button>
+      <button type="button" class="preset-pill hr" data-ohours="4">+4h</button>
+      <button type="button" class="preset-pill hr" data-ohours="6">+6h</button>
+      <button type="button" class="preset-pill hr" data-ohours="8">+8h</button>
+      <button type="button" class="preset-pill hr" data-ohours="12">+12h</button>
+      <button type="button" class="preset-pill hr" data-ohours="24">+24h</button>
+      <button type="button" class="preset-pill hr" data-ohours="48">+48h</button>
+    </div>
+    <div class="preset-row">
+      <span class="preset-lbl" data-i="byDay"></span>
+      <button type="button" class="preset-pill" data-odays="1">+1N</button>
+      <button type="button" class="preset-pill" data-odays="2">+2N</button>
+      <button type="button" class="preset-pill active" data-odays="3">+3N</button>
+      <button type="button" class="preset-pill" data-odays="5">+5N</button>
+      <button type="button" class="preset-pill" data-odays="7">+7N</button>
+      <button type="button" class="preset-pill" data-odays="14">+14N</button>
+      <button type="button" class="preset-pill" data-odays="30">+30N</button>
+    </div>
+  </div>
+
+  <div class="manual-exp-box">
+    <div style="font-size:.78rem;font-weight:700;color:var(--op);margin-bottom:8px" data-i="manualEditHint"></div>
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10px">
+      <label><span data-i="expDateCol"></span><input id="opExpDate" type="date"></label>
+      <label><span data-i="expTimeCol"></span><input id="opExpTime" type="time"></label>
+    </div>
+  </div>
+
+  <div class="bs" style="justify-content:flex-end;margin-top:16px">
+    <button class="btn" type="button" data-act="closeOpenModal" data-i="camCancel"></button>
+    <button class="btn pri" style="background:var(--op);border-color:var(--op)" type="button" id="btnConfirmOpen" data-act="confirmOpenPkg">
+      <svg class="i"><use href="#i-unlock"/></svg><span data-i="confirmOpenBtn"></span>
+    </button>
+  </div>
+</dialog>
+
+<!-- POPUP XÁC NHẬN SẢN PHẨM HẾT HẠN -->
+<dialog id="expDlg">
+  <div class="exp-hd" style="justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg class="i" style="width:24px;height:24px"><use href="#i-alert"/></svg>
+      <h2 data-i="expPopT"></h2>
+    </div>
+    <button type="button" class="btn sm hide" id="btnMuteAlarm" data-act="stopAlarmBtn" data-i="muteAlarm"></button>
+  </div>
+  <p class="mu" style="margin:0;font-size:.86rem" data-i="expPopSub"></p>
+  <div class="exp-list" id="expList"></div>
+  <div class="bs" style="justify-content:flex-end;margin-top:12px">
+    <button class="btn" data-act="keepAllExp" data-i="keepAll"></button>
+    <button class="btn pri" style="background:var(--bd);border-color:var(--bd)" data-act="removeAllExp" data-i="removeAll"></button>
+  </div>
+</dialog>
+
+<!-- DIALOG QUÉT HẠN SỬ DỤNG BẰNG CAMERA -->
+<dialog id="camDlg">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+    <svg class="i" style="width:22px;height:22px;color:var(--ac)"><use href="#i-cam"/></svg>
+    <h2 style="margin:0;font:700 1.1rem var(--fh)" data-i="camTitle"></h2>
+  </div>
+  <p class="mu" style="margin:0;font-size:.85rem" data-i="camHint"></p>
+  <div class="cam-wrap">
+    <video id="camVideo" playsinline muted autoplay></video>
+    <div class="cam-frame"></div>
+    <div class="cam-status" id="camStatus"></div>
+  </div>
+  <div class="bs" style="justify-content:flex-end">
+    <button class="btn" data-act="camClose" data-i="camCancel"></button>
+    <button class="btn pri" data-act="camCapture">
+      <svg class="i"><use href="#i-cam"/></svg><span data-i="camCaptureTxt"></span>
+    </button>
+  </div>
+</dialog>
+
+<!-- LOGIN -->
+<div id="vl">
+  <button class="btn sq fab" data-act="set" data-al="set"><svg class="i"><use href="#i-tune"/></svg></button>
+  <form id="fl" class="c lg">
+    <div><h1>Highlands Coffee</h1><p class="ti" data-i="title"></p><p class="mu" data-i="lsub"></p></div>
+    <label><span data-i="user"></span><input id="u" data-ph="phUser" autocomplete="username" required></label>
+    <label><span data-i="pass"></span><input id="p" type="password" autocomplete="current-password" required></label>
+    <button class="btn pri" id="bl"><span data-i="login"></span></button>
+  </form>
+  <footer class="copy">© <span data-i="copyright"></span></footer>
+</div>
+
+<!-- APP -->
+<div id="va" class="hide">
+  <header>
+    <div class="w">
+      <div>
+        <h1>Highlands Coffee <span class="sync-pill hide" id="syncBadge"><span class="sync-dot"></span><span data-i="syncing"></span></span></h1>
+        <div class="ti" id="ti"></div>
+        <div id="sub"></div>
+      </div>
+      <div class="bar">
+        <button class="btn hd hide" id="bb" data-act="bk"><svg class="i"><use href="#i-back"/></svg><span data-i="back"></span></button>
+
+        <div class="notif-wrap">
+          <button class="btn hd sq" id="btnBell" data-act="toggleBell" data-al="notifTitle">
+            <svg class="i"><use href="#i-bell"/></svg>
+            <span class="bell-badge hide" id="bellBadge">0</span>
+          </button>
+          <div class="notif-panel hide" id="notifPanel">
+            <div class="notif-hd">
+              <h3 data-i="notifTitle"></h3>
+              <button class="btn sm" data-act="clearNotif" data-i="clearNotif"></button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+
+        <button class="btn hd sq" data-act="set" data-al="set"><svg class="i"><use href="#i-tune"/></svg></button>
+        <button class="btn hd sq" data-act="out" data-al="out"><svg class="i"><use href="#i-out"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="w" style="padding-bottom:40px">
+    <!-- STORE VIEW -->
+    <section id="vs" class="hide">
+      <div class="k">
+        <button type="button" class="k-card" data-act="kpiClick" data-kpi="all">
+          <b id="k1">0</b>
+          <span data-i="kTotal"></span>
+          <small id="k1sub">0 nguyên kiện · 0 đã khui</small>
+        </button>
+        <button type="button" class="k-card op2" data-act="kpiClick" data-kpi="opened">
+          <b id="k4">0</b>
+          <span data-i="kOpened"></span>
+          <small data-i="kOpenedSub"></small>
+        </button>
+        <button type="button" class="k-card w2" data-act="kpiClick" data-kpi="soon">
+          <b id="k2">0</b>
+          <span data-i="kSoon"></span>
+          <small data-i="kSoonSub"></small>
+        </button>
+        <button type="button" class="k-card b2" data-act="kpiClick" data-kpi="exp">
+          <b id="k3">0</b>
+          <span data-i="kExp"></span>
+          <small data-i="kExpSub"></small>
+        </button>
+      </div>
+
+      <!-- GHI NHẬN SẢN PHẨM -->
+      <div class="c">
+        <div class="mode-switch" role="group">
+          <button type="button" data-act="setAddMode" data-mode="sealed" aria-pressed="true">
+            <svg class="i" style="width:15px;height:15px"><use href="#i-box"/></svg><span data-i="modeSealed"></span>
+          </button>
+          <button type="button" data-act="setAddMode" data-mode="opened" aria-pressed="false">
+            <svg class="i" style="width:15px;height:15px"><use href="#i-unlock"/></svg><span data-i="modeOpened"></span>
+          </button>
+        </div>
+
+        <div class="f">
+          <label class="n"><span data-i="name"></span><input id="in" list="pl" data-ph="phName" autocomplete="off"></label><datalist id="pl"></datalist>
+          <label><span id="lblExpDate" data-i="exp"></span>
+            <div class="date-row">
+              <input id="ie" type="date">
+              <button class="btn sq" type="button" data-act="scan" data-al="scan" title="Scan">
+                <svg class="i"><use href="#i-cam"/></svg>
+              </button>
+            </div>
+          </label>
+          <label><span data-i="expTimeCol"></span><input id="iet" type="time"></label>
+          <label><span data-i="qty"></span><input id="iq" type="number" min="1" value="1" inputmode="numeric"></label>
+          <button class="btn pri b" id="btnAdd" data-act="add"><svg class="i"><use href="#i-plus"/></svg><span data-i="add"></span></button>
+        </div>
+
+        <div class="opened-box hide" id="openedFields">
+          <label><span data-i="openedAtLbl"></span>
+            <div class="dt-pair">
+              <input id="io" type="date">
+              <input id="iot" type="time">
+            </div>
+          </label>
+          <div>
+            <span style="font-size:.8rem;font-weight:600;color:var(--mut);display:block" data-i="quickShelfLbl"></span>
+            <div class="preset-group" id="formPresets">
+              <div class="preset-row">
+                <span class="preset-lbl" data-i="byHour"></span>
+                <button type="button" class="preset-pill hr" data-fhours="2">+2h</button>
+                <button type="button" class="preset-pill hr" data-fhours="4">+4h</button>
+                <button type="button" class="preset-pill hr" data-fhours="6">+6h</button>
+                <button type="button" class="preset-pill hr" data-fhours="8">+8h</button>
+                <button type="button" class="preset-pill hr" data-fhours="12">+12h</button>
+                <button type="button" class="preset-pill hr" data-fhours="24">+24h</button>
+                <button type="button" class="preset-pill hr" data-fhours="48">+48h</button>
+              </div>
+              <div class="preset-row">
+                <span class="preset-lbl" data-i="byDay"></span>
+                <button type="button" class="preset-pill" data-fdays="1">+1N</button>
+                <button type="button" class="preset-pill" data-fdays="2">+2N</button>
+                <button type="button" class="preset-pill" data-fdays="3">+3N</button>
+                <button type="button" class="preset-pill" data-fdays="5">+5N</button>
+                <button type="button" class="preset-pill" data-fdays="7">+7N</button>
+                <button type="button" class="preset-pill" data-fdays="14">+14N</button>
+                <button type="button" class="preset-pill" data-fdays="30">+30N</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DANH SÁCH THEO DÕI -->
+      <div class="c">
+        <div class="hr">
+          <h2 data-i="listT"></h2>
+          <div class="bs">
+            <button class="btn sm" data-act="exp" data-k="x"><svg class="i" style="width:15px;height:15px"><use href="#i-file"/></svg>Excel</button>
+            <button class="btn sm" data-act="exp" data-k="p"><svg class="i" style="width:15px;height:15px"><use href="#i-file"/></svg>PDF</button>
+            <button class="btn sm pri" data-act="mail"><svg class="i" style="width:15px;height:15px"><use href="#i-mail"/></svg><span data-i="mail"></span></button>
+          </div>
+        </div>
+
+        <div class="type-tabs" role="tablist">
+          <button type="button" class="type-tab" data-act="typeFilt" data-type="all" aria-pressed="true">
+            <span data-i="tabAll"></span><span class="tab-cnt" id="cntAll">0</span>
+          </button>
+          <button type="button" class="type-tab" data-act="typeFilt" data-type="sealed" aria-pressed="false">
+            <svg class="i" style="width:14px;height:14px"><use href="#i-box"/></svg><span data-i="tabSealed"></span><span class="tab-cnt" id="cntSealed">0</span>
+          </button>
+          <button type="button" class="type-tab" data-act="typeFilt" data-type="opened" aria-pressed="false">
+            <svg class="i" style="width:14px;height:14px"><use href="#i-unlock"/></svg><span data-i="tabOpened"></span><span class="tab-cnt" id="cntOpened">0</span>
+          </button>
+        </div>
+
+        <div class="tools">
+          <div class="search-box">
+            <input id="sq" data-ph="searchPh" autocomplete="off">
+          </div>
+          <div class="chips">
+            <button class="chip" data-act="filt" data-filter="all" data-i="fAll" aria-pressed="true"></button>
+            <button class="chip" data-act="filt" data-filter="soon" data-i="fSoon" aria-pressed="false"></button>
+            <button class="chip" data-act="filt" data-filter="exp" data-i="fExp" aria-pressed="false"></button>
+            <button class="chip" data-act="filt" data-filter="ok" data-i="fOk" aria-pressed="false"></button>
+          </div>
+          <button class="btn sq sm" data-act="refresh" data-al="refresh"><svg class="i" style="width:15px;height:15px"><use href="#i-refresh"/></svg></button>
+        </div>
+
+        <div class="batch-bar hide" id="batchBar">
+          <span id="batchCount">0</span>
+          <div class="bs">
+            <button class="btn sm" data-act="selAll" data-i="selAll"></button>
+            <button class="btn sm" data-act="batchClear" data-i="selNone"></button>
+            <button class="btn sm dg" data-act="batchDel"><svg class="i" style="width:14px;height:14px"><use href="#i-trash"/></svg><span data-i="batchDel"></span></button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width:36px"><input type="checkbox" id="selAllChk" aria-label="select all"></th>
+                <th data-sort="name" data-i="prod"></th>
+                <th data-sort="exp" data-i="exp"></th>
+                <th style="text-align:center" data-sort="qty" data-i="qty"></th>
+                <th data-sort="days" data-i="status"></th>
+                <th style="text-align:right" data-i="colAct"></th>
+              </tr>
+            </thead>
+            <tbody id="ls"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="vd" class="hide">
+      <!-- BANNER THÔNG BÁO TRỰC TIẾP CHO DM -->
+      <div id="dmAlertBanner" class="dm-banner hide" role="alert"></div>
+
+      <div class="k">
+        <div class="k-card"><b id="a1">0</b><span data-i="kStores"></span></div>
+        <div class="k-card op2"><b id="a5">0</b><span data-i="kOpened"></span></div>
+        <div class="k-card w2"><b id="a2">0</b><span data-i="kSoon"></span></div>
+        <div class="k-card b2"><b id="a3">0</b><span data-i="kExp"></span></div>
+      </div>
+      <div class="tb" role="tablist">
+        <button role="tab" aria-selected="true" data-act="tab" data-p="p1" data-i="tOver"></button>
+        <button role="tab" aria-selected="false" data-act="tab" data-p="p2" data-i="tMaster"></button>
+        <button role="tab" aria-selected="false" data-act="tab" data-p="p3" data-i="tContact"></button>
+      </div>
+      <div id="p1" class="pn c">
+        <div class="hr">
+          <h2 data-i="ovT"></h2>
+          <div class="bs">
+            <button class="btn sm" data-act="exp" data-k="x" data-all="1"><svg class="i" style="width:15px;height:15px"><use href="#i-file"/></svg>Excel</button>
+            <button class="btn sm" data-act="exp" data-k="p" data-all="1"><svg class="i" style="width:15px;height:15px"><use href="#i-file"/></svg>PDF</button>
+            <button class="btn sm op" id="btnSendDm" data-act="sendDm"><svg class="i" style="width:15px;height:15px"><use href="#i-mail"/></svg><span data-i="sendDm"></span></button>
+            <button class="btn sm pri" data-act="all"><svg class="i" style="width:15px;height:15px"><use href="#i-mail"/></svg><span data-i="sendAll"></span></button>
+          </div>
+        </div>
+        <ul class="ls" id="la"></ul>
+      </div>
+      <div id="p2" class="pn c hide">
+        <div class="bs" style="margin-bottom:12px"><input id="mn" data-ph="mPh" style="flex:1 1 200px;width:auto"><button class="btn pri" data-act="addM" data-i="madd"></button></div>
+        <ul class="ls" id="lms"></ul>
+      </div>
+      <div id="p3" class="pn c hide">
+        <div id="dmContactCard"></div>
+        <ul class="ls" id="lc"></ul>
+      </div>
+    </section>
+
+    <footer class="copy">© <span data-i="copyright"></span></footer>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   CONSTANTS & DATE-TIME HELPERS
+========================================================= */
+const API_URL="https://script.google.com/macros/s/AKfycbx9nQiR23lZBOnqWGoNXoAekuOeXmPjLzQzhCrCh3J9VfxATFF4dvJNif4198CAmwzj1w/exec";
+const P=k=>{try{return localStorage.getItem(k)}catch(e){}},
+      W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const SP=k=>{try{return JSON.parse(localStorage.getItem(k)||sessionStorage.getItem(k)||"null")}catch(e){return null}},
+      SW=(k,v)=>{try{if(v){const s=JSON.stringify(v);localStorage.setItem(k,s);sessionStorage.setItem(k,s);}else{localStorage.removeItem(k);sessionStorage.removeItem(k);}}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),g=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+let S,CUR,STORE,ADMIN=[],MASTER=[],DM_EMAIL="",LAST_DM_MAIL="",WARN_DAYS=3,LG=P("lg")||"vi";
+let ADMIN_ONLY_WARN=false,DM_BANNER_DISMISSED=false,LAST_ADMIN_NOTIF_SIG="";
+
+function nowParts(){
+  const d=new Date();
+  const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const time=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  return {iso,time};
+}
+function addOffsetDT(baseDateIso,baseTimeStr,addHours,addDays){
+  const p=nowParts();
+  const [y,m,d]=(baseDateIso||p.iso).split("-").map(Number);
+  const [hh,mm]=(baseTimeStr||p.time).split(":").map(Number);
+  const dt=new Date(y,m-1,d+(Number(addDays)||0),(hh||0)+(Number(addHours)||0),mm||0);
+  const iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+  const time=`${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`;
+  return {iso,time};
+}
+function buildExpPayload(dateIso,timeStr){
+  if(!dateIso)return"";
+  const [y,m,d]=dateIso.split("-");
+  const dmy=`${d}/${m}/${y}`;
+  return timeStr?`${dmy} ${timeStr}`:dmy;
+}
+function computeLiveTiming(i){
+  const str=String(i.exp||"").trim();
+  const parts=str.split(/\s+/);
+  const dp=parts[0].split("/");
+  if(dp.length!==3)return{minsLeft:i.minsLeft??0,days:i.days??0,hasTime:!!i.hasTime};
+  const d=+dp[0],m=+dp[1],y=+dp[2];
+  const tp=parts[1];
+  const now=new Date();
+  const today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const expDay0=new Date(y,m-1,d);
+  let days=Math.round((expDay0.getTime()-today0.getTime())/864e5);
+  if(tp&&tp.includes(":")){
+    const [hh,mm]=tp.split(":").map(Number);
+    const expDt=new Date(y,m-1,d,hh||0,mm||0,0);
+    const diffMs=expDt.getTime()-now.getTime();
+    const minsLeft=diffMs<0?Math.floor(diffMs/60000):Math.ceil(diffMs/60000);
+    if(minsLeft<0&&days>=0)days=-1;
+    return{minsLeft,days,hasTime:true};
+  }
+  const expEnd=new Date(y,m-1,d,23,59,59);
+  const minsLeft=Math.round((expEnd.getTime()-now.getTime())/60000);
+  return{minsLeft,days,hasTime:false};
+}
+function isAlertDue(i){
+  const tm=computeLiveTiming(i);
+  return tm.hasTime?tm.minsLeft<=30:tm.days<=0;
+}
+function setSyncing(on){
+  const el=g("syncBadge");
+  if(el)el.classList.toggle("hide",!on);
+}
+
+/* =========================================================
+   PREFERENCES
+========================================================= */
+const DEF_PREF={
+  fs:"md",dens:"cozy",dur:3500,
+  sound:true,soundType:"bell",soundVol:0.55,expAlarmMode:"10",
+  vibrate:true,pos:"tr",confirmDel:true,autoRefresh:true,autoRefreshSec:60,
+  bgKeepAlive:true
+};
+let PREF,MEM_CUSTOM_AUDIO="";
+try{PREF=Object.assign({},DEF_PREF,JSON.parse(P("pref")||"{}"))}catch(e){PREF={...DEF_PREF}}
+function savePref(){W("pref",JSON.stringify(PREF));applyPrefs()}
+
+/* =========================================================
+   BACKGROUND SERVICE WORKER, SYSTEM NOTIFICATIONS & WAKELOCK
+========================================================= */
+let SW_REG=null,WAKE_LOCK=null,BG_WORKER=null;
+
+function initDynamicManifest(){
+  try{
+    const iconUrl=new URL("icon.png",window.location.href).href;
+    const manifest={
+      name:"Highlands Coffee · Check HSD",
+      short_name:"Highlands HSD",
+      start_url:".",
+      display:"standalone",
+      background_color:"#f7f1ea",
+      theme_color:"#a6192e",
+      icons:[{src:iconUrl,sizes:"512x512",type:"image/png",purpose:"any maskable"}]
+    };
+    const blob=new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"});
+    const link=g("pwaManifest");
+    if(link)link.href=URL.createObjectURL(blob);
+  }catch(e){}
+}
+
+function syncSessionToSW(){
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller){
+      navigator.serviceWorker.controller.postMessage({type:"SET_SESSION",session:S||null,apiUrl:API_URL});
+    }
+    if(SW_REG&&SW_REG.active){
+      SW_REG.active.postMessage({type:"SET_SESSION",session:S||null,apiUrl:API_URL});
+    }
+  }catch(e){}
+}
+async function initBackgroundServiceWorker(){
+  if(!("serviceWorker" in navigator))return;
+  try{
+    SW_REG=await navigator.serviceWorker.register("./sw.js");
+    await navigator.serviceWorker.ready;
+    syncSessionToSW();
+    if(SW_REG.periodicSync){
+      try{await SW_REG.periodicSync.register("hsd-bg-check",{minInterval:15*60*1000});}catch(e){}
+    }
+  }catch(e){
+    try{
+      const swCode=`self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>self.waitUntil(self.clients.claim()));self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{for(const c of cs){if("focus" in c)return c.focus();}if(self.clients.openWindow)return self.clients.openWindow("./");}));});self.addEventListener("message",e=>{if(e.data&&e.data.type==="SHOW_NOTIF"){const{title,body,tag}=e.data;self.registration.showNotification(title,{body:body||"",icon:"icon.png",badge:"icon.png",tag:tag||"highlands-hsd",renotify:true,requireInteraction:true,vibrate:[200,100,200,100,300]});}});`;
+      const blob=new Blob([swCode],{type:"application/javascript"});
+      SW_REG=await navigator.serviceWorker.register(URL.createObjectURL(blob));
+    }catch(err){}
+  }
+}
+
+function updateSysNotifUI(){
+  const stEl=g("sysNotifState"),btn=g("btnReqSysNotif");
+  if(!stEl)return;
+  if(!("Notification" in window)){
+    stEl.textContent=t("sysPermUnsupported");
+    if(btn)btn.classList.add("hide");
+    return;
+  }
+  const perm=Notification.permission;
+  if(perm==="granted"){
+    stEl.textContent=t("sysPermGranted");
+    stEl.style.color="var(--ok)";
+    if(btn)btn.classList.add("hide");
+  }else if(perm==="denied"){
+    stEl.textContent=t("sysPermDenied");
+    stEl.style.color="var(--bd)";
+    if(btn)btn.classList.add("hide");
+  }else{
+    stEl.textContent=t("sysPermDefault");
+    stEl.style.color="var(--wn)";
+    if(btn)btn.classList.remove("hide");
+  }
+}
+
+async function requestSystemNotificationPermission(silent=false){
+  if(!("Notification" in window))return false;
+  if(Notification.permission==="granted"){updateSysNotifUI();return true;}
+  if(Notification.permission==="denied"){updateSysNotifUI();return false;}
+  try{
+    const res=await Notification.requestPermission();
+    updateSysNotifUI();
+    if(res==="granted"&&!silent){
+      sendSystemNotification("Highlands Coffee · Check HSD",t("sysPermGranted"),"perm-ok");
+    }
+    return res==="granted";
+  }catch(e){return false}
+}
+
+function sendSystemNotification(title,body,tag="hsd-alert"){
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  try{
+    if(SW_REG&&SW_REG.active){
+      SW_REG.active.postMessage({type:"SHOW_NOTIF",title,body,tag});
+    }else if(SW_REG&&SW_REG.showNotification){
+      SW_REG.showNotification(title,{body,tag,renotify:true,requireInteraction:true,vibrate:[200,100,200]});
+    }else{
+      const n=new Notification(title,{body,tag,renotify:true});
+      n.onclick=()=>{window.focus();n.close();};
+    }
+  }catch(e){
+    try{new Notification(title,{body,tag});}catch(err){}
+  }
+}
+
+async function manageWakeLock(){
+  if(!("wakeLock" in navigator))return;
+  if(PREF.bgKeepAlive&&S&&!document.hidden){
+    try{
+      if(!WAKE_LOCK){
+        WAKE_LOCK=await navigator.wakeLock.request("screen");
+        WAKE_LOCK.addEventListener("release",()=>{WAKE_LOCK=null;});
+      }
+    }catch(e){}
+  }else if(WAKE_LOCK){
+    try{await WAKE_LOCK.release();WAKE_LOCK=null;}catch(e){}
+  }
+}
+
+// Web Worker timer (không bị trình duyệt/WebView bóp tần số khi chạy nền)
+function initBackgroundWorkerTimer(){
+  if(BG_WORKER)return;
+  try{
+    const wCode=`
+      setInterval(()=>self.postMessage("TICK"), 25000);
+    `;
+    const blob=new Blob([wCode],{type:"application/javascript"});
+    BG_WORKER=new Worker(URL.createObjectURL(blob));
+    BG_WORKER.onmessage=()=>{
+      runBackgroundExpiryCheck();
+    };
+  }catch(e){}
+}
+
+let LAST_BG_POLL=0;
+async function runBackgroundExpiryCheck(){
+  if(!S)return;
+  const now=Date.now();
+  // Kiểm tra local ngay lập tức
+  if(STORE&&STORE.items&&!g("vs").classList.contains("hide")){
+    renderStore();
+    checkExpiredPopup(STORE,false);
+  }
+  // Đồng bộ dữ liệu mới từ server mỗi 60s kể cả khi app đang chạy nền
+  if(now-LAST_BG_POLL>=55000){
+    LAST_BG_POLL=now;
+    try{
+      if(!g("vd").classList.contains("hide")&&S.role==="admin"){
+        const r=await call("getAdmin",S.token);
+        ADMIN=r.list||[];MASTER=r.masterList||[];DM_EMAIL=r.dmEmail||"";LAST_DM_MAIL=r.lastDmMail||"";WARN_DAYS=r.warnDays||3;
+        W("cache_admin_v3",JSON.stringify(r));
+        renderAdmin();
+        const warnStores=ADMIN.filter(x=>x.expired>0||x.soon>0);
+        if(warnStores.length){
+          const totalExp=warnStores.reduce((a,x)=>a+x.expired,0);
+          const totalSoon=warnStores.reduce((a,x)=>a+x.soon,0);
+          const sig=`dm-${warnStores.length}-${totalExp}-${totalSoon}`;
+          if(sig!==LAST_ADMIN_NOTIF_SIG){
+            LAST_ADMIN_NOTIF_SIG=sig;
+            sendSystemNotification(t("dmNotifTitle"),t("dmNotifBody",warnStores.length,totalExp,totalSoon,WARN_DAYS),sig);
+          }
+        }
+      }else if(STORE&&CUR&&CUR!=="admin"){
+        const fresh=await call("getStore",S.token,CUR);
+        STORE=fresh;
+        W("cache_store_"+CUR,JSON.stringify(fresh));
+        renderStore();
+        checkExpiredPopup(STORE,false);
+      }
+    }catch(e){}
+  }
+}
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden){
+    manageWakeLock();
+    runBackgroundExpiryCheck();
+  }
+});
+
+function applyPrefs(){
+  const h=document.documentElement;
+  h.dataset.fs=PREF.fs;
+  h.dataset.dens=PREF.dens;
+  const an=g("anst");if(an)an.dataset.pos=PREF.pos;
+  syncPrefControls();
+  setupAutoRefresh();
+}
+function syncPrefControls(){
+  updateSysNotifUI();
+  manageWakeLock();
+  $$("[data-pref]").forEach(el=>{
+    const k=el.dataset.pref;
+    if(el.type==="checkbox")el.checked=!!PREF[k];
+    else el.value=PREF[k];
+  });
+  const cBox=g("customAudioBox");
+  if(cBox)cBox.classList.toggle("hide",PREF.soundType!=="custom");
+  const cName=g("customAudioName");
+  if(cName)cName.textContent=P("custom_audio_name")||"Chưa chọn file (.mp3, .wav, .ogg)";
+  $$("[data-pref-btn]").forEach(b=>b.setAttribute("aria-pressed",PREF[b.dataset.prefBtn]===b.dataset.val));
+}
+let AR_TIMER;
+function setupAutoRefresh(){
+  clearInterval(AR_TIMER);
+  if(!PREF.autoRefresh)return;
+  const sec=Math.max(15,Number(PREF.autoRefreshSec)||60);
+  AR_TIMER=setInterval(()=>{
+    if(!S||document.hidden||g("va").classList.contains("hide"))return;
+    if(!g("vd").classList.contains("hide")){
+      showAdmin(true);
+    }else if(STORE&&!g("vs").classList.contains("hide")){
+      call("getStore",S.token,CUR).then(r=>{
+        STORE=r;W("cache_store_"+CUR,JSON.stringify(r));
+        renderStore();
+        checkExpiredPopup(STORE,false);
+      }).catch(()=>{});
+    }
+  },sec*1000);
+}
+
+/* =========================================================
+   TRANSLATIONS
+========================================================= */
+const D={
+vi:{
+  title:"Kiểm tra HSD nguyên liệu",lsub:"Quản lý hạn sử dụng & bao bì đã khui theo ngày/giờ",user:"Tài khoản",phUser:"Mã cửa hàng (VD: 00294)",pass:"Mật khẩu",login:"Đăng nhập",
+  set:"Cài đặt",theme:"Giao diện (10 tùy chọn)",lang:"Ngôn ngữ",done:"Xong",back:"Về Admin",out:"Thoát",code:"Mã CH",syncing:"Đang đồng bộ",
+  kTotal:"Tổng danh mục",kOpened:"Đã khui (HSD phụ)",kOpenedSub:"Bao bì đang mở nắp",kSoon:"Sắp hết hạn",kSoonSub:"Cần ưu tiên xử lý",kExp:"Đã hết hạn",kExpSub:"Cần loại bỏ ngay",kStores:"Cửa hàng",
+  modeSealed:"Nguyên kiện (HSD gốc)",modeOpened:"Đã khui (HSD phụ)",
+  name:"Tên nguyên liệu / sản phẩm",phName:"Chọn hoặc nhập tên...",exp:"Ngày hết hạn",expOpened:"Ngày HSD phụ",expDateCol:"Ngày HSD",expTimeCol:"Giờ HSD",
+  openedAtLbl:"Thời điểm khui (Ngày & Giờ)",quickShelfLbl:"Tính nhanh HSD phụ (hoặc sửa tay Ngày/Giờ):",byHour:"Theo giờ:",byDay:"Theo ngày:",
+  manualEditHint:"Có thể điều chỉnh tay Ngày HSD & Giờ HSD bên dưới:",
+  qty:"Số lượng",add:"Ghi nhận",
+  tabAll:"Tất cả",tabSealed:"Nguyên kiện",tabOpened:"Đã khui (HSD phụ)",
+  pkgSealed:"Nguyên kiện",pkgOpened:"Đã khui",openedAt:"Khui {0}",btnOpenPkg:"Khui",
+  openModalT:"Khui bao bì · Tính HSD phụ",openQtyLbl:"Số lượng khui",confirmOpenBtn:"Xác nhận khui",
+  listT:"Danh sách theo dõi HSD",mail:"Gửi mail cảnh báo",empty:"Chưa có sản phẩm. Hãy ghi nhận sản phẩm ở trên.",
+  sExpN:"Quá hạn {0} ngày",sExpH:"Quá hạn {0}g {1}p",sExpH0:"Quá hạn {0} phút",
+  sToday:"Hết hạn hôm nay",sLeft:"Còn {0} ngày",sLeftH:"Còn {0}g {1}p",sLeftH0:"Còn {0} phút",
+  a0:"Hủy bỏ ngay / Cách ly khỏi kho",a1:"Sử dụng hết trong ca / hôm nay",a2:"Ưu tiên xuất dùng trước (FIFO)",a3:"Bảo quản theo tiêu chuẩn",
+  adTitle:"Trang quản lý (DM)",adSub:"Theo dõi hạn sử dụng toàn hệ thống",tOver:"Tổng quan",tMaster:"Danh mục",tContact:"Liên hệ",ovT:"Tình trạng cửa hàng",sendAll:"Gửi mail tất cả",sendDm:"Gửi mail DM",
+  dmAlertTitle:"Thông báo cho DM: {0} cửa hàng có hàng HSD dưới {1} ngày / quá hạn!",
+  dmAlertBody:"Phát hiện {0} sản phẩm đã quá hạn và {1} sản phẩm sắp hết hạn (≤ {2} ngày) cần đôn đốc xử lý:",
+  dmNoEmailWarn:"Chưa cấu hình email DM. Hãy nhập email DM để nhận báo cáo tổng hợp tự động.",
+  dmSetupBtn:"Cấu hình email DM",dmFilterWarn:"Chỉ xem CH cảnh báo ({0})",dmShowAll:"Hiện tất cả CH",
+  dmEmailTitle:"Email DM nhận báo cáo tổng hợp HSD",dmEmailSub:"Hệ thống tự động tổng hợp gửi cho DM lúc 8h, 16h, 21h khi có cửa hàng có HSD dưới 3 ngày (nhập nhiều email cách nhau dấu phẩy).",
+  dmEmailPh:"VD: dm.nguyen@highlandscoffee.com.vn",dmLastSent:"Gửi báo cáo DM gần nhất: {0}",
+  dmNeedEmail:"Vui lòng nhập và lưu email DM trước khi gửi báo cáo",
+  dmNotifTitle:"Cảnh báo HSD toàn hệ thống (DM)",
+  dmNotifBody:"{0} cửa hàng có {1} SP quá hạn & {2} SP sắp hết hạn (≤ {3} ngày).",
+  freq:"{0}/30 ngày",freqL:"Tần suất",last:"Lần cuối",view:"Xem",sS:"sắp hết",eS:"hết hạn",oS:"đã khui",mPh:"Tên nguyên liệu mới...",madd:"Thêm",del:"Xóa",save:"Lưu",
+  need:"Vui lòng nhập tên sản phẩm và chọn Ngày HSD",cd:"Xóa sản phẩm này?",zero:"Số lượng về 0. Xóa sản phẩm này?",ca:"Gửi mail cảnh báo cho tất cả cửa hàng?",cm:"Xóa \"{0}\" khỏi danh mục?",
+  deleted:"Đã xóa",saved:"Đã lưu",noData:"Không có dữ liệu để xuất",building:"Đang tạo báo cáo...",done2:"Đã xuất báo cáo",
+  no:"STT",store:"Cửa hàng",prod:"Sản phẩm",pkgType:"Loại bao bì",rec:"Ghi nhận",status:"Tình trạng",colAct:"Thao tác",act:"Hành động đề xuất",total:"Tổng",rTitle:"Báo cáo hạn sử dụng",
+  expPopT:"Cảnh báo HSD trong ngày / sắp hết giờ!",expPopSub:"Hệ thống phát hiện các sản phẩm dưới đây hết hạn trong ngày, còn ≤ 30 phút sử dụng hoặc đã quá hạn. Vui lòng kiểm tra và xác nhận:",
+  confirmDiscard:"Đã loại bỏ",removeAll:"Loại bỏ tất cả",keepAll:"Đóng & Để sau",
+  notifTitle:"Thông báo trong ngày",clearNotif:"Xóa nhật ký",noNotif:"Chưa có thông báo nào trong ngày hôm nay.",
+  nAdded:"Đã thêm: {0} (SL: {1}, HSD: {2})",nOpened:"Đã khui {0} ({1} ĐV, HSD phụ: {2})",nRemoved:"Đã loại bỏ: {0}",nExpAlert:"Quá hạn: {0} ({1})",nSoonAlert:"Sắp hết hạn: {0} ({1})",
+  setLook:"Giao diện",setNotif:"Thông báo",setAdv:"Nâng cao",
+  notifSound:"Âm thanh thông báo",notifVibrate:"Rung (di động)",
+  soundStyleLbl:"Kiểu âm thanh thông báo",
+  sndBell:"Chuông cửa hàng (Ting-Tong)",sndChime:"Chuông nhẹ (Mặc định)",
+  sndDigital:"Còi điện tử (Bíp-Bíp)",sndSiren:"Còi báo động khẩn cấp",sndCustom:"File âm thanh tự chọn (.mp3/.wav)",
+  soundVolLbl:"Âm lượng thông báo",volLow:"Nhỏ (25%)",volMed:"Vừa (55%)",volHigh:"To rõ (95%)",
+  expAlarmLbl:"Báo động màn hình hàng hết hạn",
+  alarm5s:"Báo động trong 5 giây",alarm10s:"Báo động trong 10 giây",
+  alarmLoop:"Kêu liên tục đến khi xác nhận",alarmOff:"Chỉ kêu 1 lần ngắn",
+  testAlarmBtn:"Thử báo động",muteAlarm:"🔇 Tắt chuông",
+  notifDur:"Thời gian hiển thị",notifPos:"Vị trí hiển thị",
+  sysNotifLbl:"Thông báo ngoài màn hình khóa (OS)",reqSysNotifBtn:"Cấp quyền",
+  sysPermGranted:"Đã bật — Sẽ báo ra thanh trạng thái điện thoại",
+  sysPermDenied:"Đang bị chặn — Hãy mở Cài đặt điện thoại để bật",
+  sysPermDefault:"Chưa cấp quyền — Bấm Cấp quyền để nhận thông báo nền",
+  sysPermUnsupported:"Trình duyệt/WebView chưa hỗ trợ thông báo hệ thống",
+  bgKeepAliveLbl:"Giữ chạy ngầm (WakeLock & Background Sync)",
+  bgKeepAliveSub:"Ngăn hệ thống ngủ đông app và tự quét HSD định kỳ kể cả khi ẩn app",
+  testNotif:"Gửi thông báo thử",testBody:"Đây là thông báo thử nghiệm.",
+  fontSize:"Cỡ chữ",density:"Mật độ hiển thị",fsSm:"Nhỏ",fsMd:"Vừa",fsLg:"Lớn",dCozy:"Thoáng",dCompact:"Gọn",
+  autoRefresh:"Tự động làm mới",refreshInterval:"Chu kỳ làm mới",confirmDelPref:"Xác nhận trước khi xóa",
+  kbHelp:"Mẹo: nhấn / để tìm, Esc để đóng, n để thêm mới.",
+  searchPh:"Tìm tên sản phẩm...",fAll:"Tất cả",fSoon:"Sắp hết",fExp:"Hết hạn",fOk:"An toàn",
+  selected:"{0} đã chọn",selAll:"Chọn tất cả",selNone:"Bỏ chọn",batchDel:"Xóa đã chọn",confirmBatchDel:"Xóa {0} sản phẩm đã chọn?",
+  nRemovedN:"Đã xóa {0} sản phẩm",nAddTitle:"Đã ghi nhận",nOpenTitle:"Đã khui bao bì",nDelTitle:"Đã xóa sản phẩm",nSoonTitle:"Sắp hết hạn",nExpTitle:"Đã hết hạn",
+  notifSummaryExp:"{0} sản phẩm đã hết hạn, cần xử lý ngay.",notifSummarySoon:"{0} sản phẩm sắp hết hạn.",
+  dupMsg:"\"{0}\" ({1}) đã có với HSD {2}. Cộng dồn số lượng?",noMatch:"Không tìm thấy sản phẩm phù hợp.",
+  okT:"Thành công",errT:"Lỗi",refreshed:"Đã làm mới dữ liệu",
+  durShort:"Ngắn (2s)",durMed:"Vừa (3.5s)",durLong:"Dài (5s)",durXLong:"Rất dài (8s)",
+  posTR:"Trên phải",posTC:"Trên giữa",posBR:"Dưới phải",posBL:"Dưới trái",
+  copyright:"Bản quyền thuộc về <b>DM Nguyen Tran</b> - <b>0329949575</b>",
+  scan:"Quét HSD bằng camera",
+  camTitle:"Quét hạn sử dụng",camHint:"Đưa camera vào vùng in ngày hết hạn (HSD/EXP) trên bao bì. Hệ thống sẽ tự nhận diện.",
+  camCancel:"Hủy",camCaptureTxt:"Chụp & Quét",camStatusLoading:"Đang tải bộ nhận dạng...",camStatusStarting:"Đang mở camera...",
+  camStatusScanning:"Đang quét, giữ camera ổn định...",camFound:"Đã nhận diện: {0}",camProcessing:"Đang xử lý...",
+  camError:"Không thể mở camera",camNoSupport:"Trình duyệt không hỗ trợ camera"
+},
+en:{
+  title:"Ingredient expiry check",lsub:"Primary & opened package shelf-life tracking (Date & Hour)",user:"Account",phUser:"Store code (e.g. 00294)",pass:"Password",login:"Sign in",
+  set:"Settings",theme:"Theme (10 options)",lang:"Language",done:"Done",back:"Admin",out:"Sign out",code:"Store code",syncing:"Syncing",
+  kTotal:"Total items",kOpened:"Opened (2nd HSD)",kOpenedSub:"Opened packages",kSoon:"Expiring soon",kSoonSub:"Use soon (FIFO)",kExp:"Expired",kExpSub:"Discard immediately",kStores:"Stores",
+  modeSealed:"Sealed (Primary HSD)",modeOpened:"Opened (Secondary HSD)",
+  name:"Ingredient / product",phName:"Pick or type a name...",exp:"Expiry date",expOpened:"Secondary expiry date",expDateCol:"Expiry Date",expTimeCol:"Expiry Time",
+  openedAtLbl:"Opened at (Date & Time)",quickShelfLbl:"Quick shelf-life (or edit Date/Time manually):",byHour:"By hour:",byDay:"By day:",
+  manualEditHint:"You can manually adjust Expiry Date & Expiry Time below:",
+  qty:"Quantity",add:"Log item",
+  tabAll:"All",tabSealed:"Sealed",tabOpened:"Opened (2nd HSD)",
+  pkgSealed:"Sealed",pkgOpened:"Opened",openedAt:"Opened {0}",btnOpenPkg:"Open",
+  openModalT:"Open Package · Secondary HSD",openQtyLbl:"Qty to open",confirmOpenBtn:"Confirm Open",
+  listT:"Expiry tracking list",mail:"Email alert",empty:"No products yet. Log an item above.",
+  sExpN:"Expired {0}d ago",sExpH:"Expired {0}h {1}m ago",sExpH0:"Expired {0}m ago",
+  sToday:"Expires today",sLeft:"{0}d left",sLeftH:"{0}h {1}m left",sLeftH0:"{0}m left",
+  a0:"Discard now / Isolate from stock",a1:"Use up today / this shift",a2:"Use first (FIFO)",a3:"Store as standard",
+  adTitle:"Admin dashboard (DM)",adSub:"System-wide expiry overview",tOver:"Overview",tMaster:"Catalog",tContact:"Contacts",ovT:"Store status",sendAll:"Email all",sendDm:"Email DM",
+  dmAlertTitle:"DM Alert: {0} store(s) have items expiring within {1} days or overdue!",
+  dmAlertBody:"Found {0} expired and {1} expiring-soon (≤ {2}d) item(s) requiring follow-up:",
+  dmNoEmailWarn:"DM email is not configured yet. Add DM email to receive consolidated alerts.",
+  dmSetupBtn:"Set DM email",dmFilterWarn:"Alert stores only ({0})",dmShowAll:"Show all stores",
+  dmEmailTitle:"DM Summary Report Email",dmEmailSub:"Automatically sends a consolidated summary at 8:00, 16:00, 21:00 when any store has items expiring within 3 days (comma-separated for multiple).",
+  dmEmailPh:"e.g. dm.nguyen@highlandscoffee.com.vn",dmLastSent:"Last DM summary sent: {0}",
+  dmNeedEmail:"Please enter and save DM email before sending the summary",
+  dmNotifTitle:"System-wide Expiry Alert (DM)",
+  dmNotifBody:"{0} store(s) have {1} expired & {2} expiring-soon (≤ {3}d) item(s).",
+  freq:"{0}/30 days",freqL:"Frequency",last:"Last entry",view:"View",sS:"soon",eS:"expired",oS:"opened",mPh:"New ingredient name...",madd:"Add",del:"Delete",save:"Save",
+  need:"Enter product name and expiry date",cd:"Delete this product?",zero:"Quantity is 0. Delete this product?",ca:"Email an alert to all stores?",cm:"Remove \"{0}\" from the catalog?",
+  deleted:"Deleted",saved:"Saved",noData:"Nothing to export",building:"Building report...",done2:"Report exported",
+  no:"No.",store:"Store",prod:"Product",pkgType:"Package",rec:"Logged",status:"Status",colAct:"Action",act:"Suggested action",total:"Total",rTitle:"Expiry report",
+  expPopT:"Expiry Today / Under 30m Alert!",expPopSub:"The following items expire today, have ≤ 30 minutes left, or are overdue. Please review and confirm:",
+  confirmDiscard:"Discarded",removeAll:"Discard all",keepAll:"Close & Remind later",
+  notifTitle:"Daily Notifications",clearNotif:"Clear log",noNotif:"No notifications recorded today.",
+  nAdded:"Added: {0} (Qty: {1}, Exp: {2})",nOpened:"Opened {0} ({1} unit, 2nd Exp: {2})",nRemoved:"Discarded: {0}",nExpAlert:"Overdue: {0} ({1})",nSoonAlert:"Expiring soon: {0} ({1})",
+  setLook:"Appearance",setNotif:"Notifications",setAdv:"Advanced",
+  notifSound:"Notification sound",notifVibrate:"Vibrate (mobile)",
+  soundStyleLbl:"Notification sound style",
+  sndBell:"Store Chime (Ting-Tong)",sndChime:"Soft Tone (Default)",
+  sndDigital:"Digital Beep",sndSiren:"Emergency Siren",sndCustom:"Custom audio file (.mp3/.wav)",
+  soundVolLbl:"Notification volume",volLow:"Low (25%)",volMed:"Medium (55%)",volHigh:"Loud (95%)",
+  expAlarmLbl:"Expired screen alarm duration",
+  alarm5s:"Alarm for 5 seconds",alarm10s:"Alarm for 10 seconds",
+  alarmLoop:"Repeat until dismissed",alarmOff:"Single short tone",
+  testAlarmBtn:"Test alarm",muteAlarm:"🔇 Mute",
+  notifDur:"Display duration",notifPos:"Position",
+  sysNotifLbl:"Lock-screen / OS Notifications",reqSysNotifBtn:"Enable",
+  sysPermGranted:"Enabled — Alerts will appear on device status bar",
+  sysPermDenied:"Blocked — Enable notifications in device Settings",
+  sysPermDefault:"Not granted — Tap Enable for background alerts",
+  sysPermUnsupported:"System notifications not supported in this WebView",
+  bgKeepAliveLbl:"Background Keep-Alive & Periodic Sync",
+  bgKeepAliveSub:"Keep screen/worker alive & scan expiry in background",
+  testNotif:"Send test notification",testBody:"This is a test notification.",
+  fontSize:"Font size",density:"Density",fsSm:"Small",fsMd:"Medium",fsLg:"Large",dCozy:"Comfortable",dCompact:"Compact",
+  autoRefresh:"Auto refresh",refreshInterval:"Refresh interval",confirmDelPref:"Confirm before delete",
+  kbHelp:"Tip: press / to search, Esc to close, n to add new.",
+  searchPh:"Search products...",fAll:"All",fSoon:"Expiring soon",fExp:"Expired",fOk:"Normal",
+  selected:"{0} selected",selAll:"Select all",selNone:"Clear",batchDel:"Delete selected",confirmBatchDel:"Delete {0} selected products?",
+  nRemovedN:"Removed {0} products",nAddTitle:"Item logged",nOpenTitle:"Package opened",nDelTitle:"Product removed",nSoonTitle:"Expiring soon",nExpTitle:"Expired",
+  notifSummaryExp:"{0} product(s) already expired, handle immediately.",notifSummarySoon:"{0} product(s) expiring soon.",
+  dupMsg:"\"{0}\" ({1}) already exists with expiry {2}. Merge quantity?",noMatch:"No matching products.",
+  okT:"Success",errT:"Error",refreshed:"Data refreshed",
+  durShort:"Short (2s)",durMed:"Medium (3.5s)",durLong:"Long (5s)",durXLong:"Very long (8s)",
+  posTR:"Top right",posTC:"Top center",posBR:"Bottom right",posBL:"Bottom left",
+  copyright:"Copyright © <b>DM Nguyen Tran</b> - <b>0329949575</b>",
+  scan:"Scan expiry with camera",
+  camTitle:"Scan expiry date",camHint:"Point the camera at the expiry date (EXP/HSD) printed on the package. It will be detected automatically.",
+  camCancel:"Cancel",camCaptureTxt:"Capture & Scan",camStatusLoading:"Loading recognizer...",camStatusStarting:"Opening camera...",
+  camStatusScanning:"Scanning, hold steady...",camFound:"Detected: {0}",camProcessing:"Processing...",
+  camError:"Cannot open camera",camNoSupport:"Browser doesn't support camera"
+}};
+const t=(k,...a)=>(D[LG][k]||k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+
+/* =========================================================
+   THEMES & LANGUAGE
+========================================================= */
+const TC={hl:"#a6192e",night:"#211814",fresh:"#1d3326",ocean:"#0369a1",lavender:"#5b21b6",midnight:"#0f172a",sunset:"#c2410c",rose:"#be123c",nordic:"#1f2937",cyber:"#18181b"};
+function applyTheme(x){
+  if(!TC[x])x="hl";
+  document.documentElement.dataset.theme=x;
+  W("th",x);
+  $("meta[name=theme-color]").content=TC[x];
+  $$("[data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===x));
+}
+function applyLang(){
+  document.documentElement.lang=LG;
+  $$("[data-i]").forEach(e=>{ if(e.dataset.i==="copyright") e.innerHTML=t("copyright"); else e.textContent=t(e.dataset.i); });
+  $$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+  $$("[data-al]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.al)));
+  $$("[data-lg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===LG));
+  document.title="Highlands · "+t("title");
+  updateAddModeUI();
+  if(S){
+    head();
+    if(!g("vs").classList.contains("hide")&&STORE)renderStore();
+    if(!g("vd").classList.contains("hide")&&ADMIN.length)renderAdmin();
+    renderNotifications();
+  }
+}
+
+/* =========================================================
+   APP-STYLE NOTIFICATIONS & EXTENDED EXPIRED ALARM ENGINE
+========================================================= */
+let ACTX,ALARM_TIMER=null,ALARM_STOP_TIMEOUT=null,CUSTOM_AUDIO_EL=null;
+
+function unlockAudioAndRetryAlarm(){
+  try{
+    ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();
+    if(ACTX.state==="suspended"){
+      ACTX.resume().then(()=>{
+        if(g("expDlg")?.open&&ALARM_TIMER)playAlarmBurst();
+      }).catch(()=>{});
+    }
+  }catch(e){}
+}
+["pointerdown","touchstart","keydown"].forEach(ev=>{
+  document.addEventListener(ev,unlockAudioAndRetryAlarm,{passive:true});
+});
+
+function playSynthNotes(notes,wave="sine",step=0.11,dur=0.25,volOverride=null){
+  try{
+    ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();
+    const schedule=()=>{
+      const now=ACTX.currentTime;
+      const vol=Math.min(1,Math.max(0.05,Number(volOverride??PREF.soundVol)||0.55));
+      notes.forEach((f,i)=>{
+        const o=ACTX.createOscillator(),gn=ACTX.createGain();
+        o.type=wave;
+        o.frequency.setValueAtTime(f,now+i*step);
+        gn.gain.setValueAtTime(0.0001,now+i*step);
+        gn.gain.linearRampToValueAtTime(vol,now+i*step+0.02);
+        gn.gain.exponentialRampToValueAtTime(0.0001,now+i*step+dur);
+        o.connect(gn).connect(ACTX.destination);
+        o.start(now+i*step);
+        o.stop(now+i*step+dur+0.03);
+      });
+    };
+    if(ACTX.state==="suspended"){
+      ACTX.resume().then(schedule).catch(()=>{});
+    }else{
+      schedule();
+    }
+  }catch(e){}
+}
+
+function getCustomAudioSrc(){
+  return P("custom_audio_data")||MEM_CUSTOM_AUDIO||"";
+}
+
+function playCustomAudio(loop=false){
+  const dataUrl=getCustomAudioSrc();
+  if(!dataUrl)return false;
+  try{
+    if(!CUSTOM_AUDIO_EL)CUSTOM_AUDIO_EL=new Audio();
+    CUSTOM_AUDIO_EL.pause();
+    CUSTOM_AUDIO_EL.currentTime=0;
+    CUSTOM_AUDIO_EL.src=dataUrl;
+    CUSTOM_AUDIO_EL.loop=loop;
+    CUSTOM_AUDIO_EL.volume=Math.min(1,Math.max(0.1,Number(PREF.soundVol)||0.55));
+    CUSTOM_AUDIO_EL.play().catch(()=>{});
+    return true;
+  }catch(e){return false}
+}
+
+function beep(kind="info"){
+  if(!PREF.sound)return;
+  try{
+    if(PREF.soundType==="custom"&&playCustomAudio(false))return;
+    const style=PREF.soundType||"bell";
+    if(style==="bell"){
+      const notes=kind==="error"?[587,440,349]:[880,659];
+      playSynthNotes(notes,"triangle",0.16,0.45);
+    }else if(style==="digital"){
+      const notes=kind==="error"?[950,950,700]:[1200,1500];
+      playSynthNotes(notes,"square",0.11,0.14,(Number(PREF.soundVol)||0.55)*0.55);
+    }else if(style==="siren"){
+      playSynthNotes([720,960,720,960],"sawtooth",0.13,0.18,(Number(PREF.soundVol)||0.55)*0.6);
+    }else{
+      const notes=kind==="error"?[440,330]:kind==="warn"?[660,520]:kind==="success"?[880,1175]:[780];
+      playSynthNotes(notes,"sine",0.1,0.24);
+    }
+  }catch(e){}
+}
+
+function playAlarmBurst(){
+  if(!PREF.sound)return;
+  try{
+    if(PREF.soundType==="custom"&&getCustomAudioSrc()){
+      if(!CUSTOM_AUDIO_EL||CUSTOM_AUDIO_EL.paused)playCustomAudio(true);
+      return;
+    }
+    const style=PREF.soundType||"bell";
+    if(style==="siren"){
+      playSynthNotes([780,1040,780,1040,780,1040],"sawtooth",0.18,0.22,(Number(PREF.soundVol)||0.55)*0.75);
+    }else if(style==="digital"){
+      playSynthNotes([1350,1350,1350,980],"square",0.18,0.22,(Number(PREF.soundVol)||0.55)*0.65);
+    }else{
+      playSynthNotes([880,698,880,698],"triangle",0.24,0.38);
+    }
+  }catch(e){}
+}
+
+function startExpiredAlarm(){
+  stopExpiredAlarm();
+  const dlg=g("expDlg");
+  if(dlg)dlg.classList.add("is-ringing");
+
+  if(!PREF.sound||PREF.expAlarmMode==="off"){
+    if(PREF.sound)beep("error");
+    return;
+  }
+  const btn=g("btnMuteAlarm");
+  if(btn)btn.classList.remove("hide");
+
+  playAlarmBurst();
+  vib("error");
+
+  ALARM_TIMER=setInterval(()=>{
+    playAlarmBurst();
+    vib("error");
+  },1500);
+
+  if(PREF.expAlarmMode!=="loop"){
+    const sec=Math.max(3,Number(PREF.expAlarmMode)||10);
+    ALARM_STOP_TIMEOUT=setTimeout(()=>stopExpiredAlarm(),sec*1000);
+  }
+}
+
+function stopExpiredAlarm(){
+  clearInterval(ALARM_TIMER);ALARM_TIMER=null;
+  clearTimeout(ALARM_STOP_TIMEOUT);ALARM_STOP_TIMEOUT=null;
+  if(CUSTOM_AUDIO_EL){CUSTOM_AUDIO_EL.pause();CUSTOM_AUDIO_EL.currentTime=0;}
+  const btn=g("btnMuteAlarm");
+  if(btn)btn.classList.add("hide");
+  const dlg=g("expDlg");
+  if(dlg)dlg.classList.remove("is-ringing");
+}
+
+function vib(kind){
+  if(!PREF.vibrate||!navigator.vibrate)return;
+  navigator.vibrate(kind==="error"?[60,40,60]:kind==="warn"?[40,30,40]:25);
+}
+const nowTime=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+function appNotif(title,body,kind="info",opts={}){
+  const stack=g("anst");
+  if(!stack)return;
+  const dur=opts.dur??PREF.dur;
+  while(stack.children.length>=4){closeAppNotif(stack.firstElementChild,true);}
+  const el=document.createElement("div");
+  el.className="appnotif type-"+kind;
+  const iconName=kind==="success"?"check":kind==="warn"?"alert":kind==="error"?"alert":"bell";
+  el.innerHTML=`
+    <div class="an-ic">${ic(iconName)}</div>
+    <div class="an-body">
+      <div class="an-title">${esc(title)}</div>
+      ${body?`<div class="an-text">${esc(body)}</div>`:""}
+      <div class="an-time">${nowTime()}</div>
+    </div>
+    <button class="an-x" aria-label="Close" type="button">×</button>`;
+  el.querySelector(".an-x").addEventListener("click",()=>closeAppNotif(el));
+  stack.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add("in"));
+  if(dur>0)el._t=setTimeout(()=>closeAppNotif(el),dur);
+  if(!opts.silent)beep(kind);
+  vib(kind);
+  return el;
+}
+function closeAppNotif(el,instant){
+  if(!el||!el.parentNode)return;
+  clearTimeout(el._t);
+  if(instant){el.remove();return}
+  el.classList.add("out");
+  setTimeout(()=>el.remove(),260);
+}
+function toast(m,ok=true){
+  appNotif(ok?t("okT"):t("errT"),String(m),ok?"success":"error");
+}
+
+/* =========================================================
+   IN-APP NOTIFICATION LOG (BELL)
+========================================================= */
+let NOTIFS=[];
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function getNotifStorageKey(){return `notif:${CUR||"admin"}:${todayKey()}`}
+function loadNotifs(){try{NOTIFS=JSON.parse(P(getNotifStorageKey())||"[]")}catch(e){NOTIFS=[]}}
+function saveNotifs(){W(getNotifStorageKey(),JSON.stringify(NOTIFS.slice(0,50)));renderNotifications()}
+function pushNotif(type,text,uniqId=null){
+  loadNotifs();
+  if(uniqId&&NOTIFS.some(n=>n.uid===uniqId))return;
+  NOTIFS.unshift({id:Date.now()+Math.random(),uid:uniqId,type,text,time:nowTime(),read:false});
+  saveNotifs();
+}
+function syncDailyExpiryNotifs(items){
+  if(!items)return;
+  items.forEach(i=>{
+    const tm=computeLiveTiming(i);
+    const label=i.type==="opened"?`${i.name} [${t("pkgOpened")}]`:i.name;
+    if(tm.minsLeft<0)pushNotif("exp",t("nExpAlert",label,stItem(i)),`exp-${i.row}-${i.exp}`);
+    else if(isAlertDue(i)||tm.days<=getWarn(i))pushNotif("soon",t("nSoonAlert",label,stItem(i)),`soon-${i.row}-${i.exp}`);
+  });
+}
+let _prevUnread=-1;
+function renderNotifications(){
+  loadNotifs();
+  const unread=NOTIFS.filter(n=>!n.read).length;
+  const badge=g("bellBadge"),btn=g("btnBell");
+  if(unread>0){badge.textContent=unread>99?"99+":unread;badge.classList.remove("hide")}
+  else badge.classList.add("hide");
+  if(btn&&unread>_prevUnread&&_prevUnread>=0){
+    btn.classList.remove("has-new");void btn.offsetWidth;btn.classList.add("has-new");
+  }
+  _prevUnread=unread;
+  const listEl=g("notifList");
+  if(!NOTIFS.length){listEl.innerHTML=`<div class="notif-empty">${t("noNotif")}</div>`;return}
+  listEl.innerHTML=NOTIFS.map(n=>`
+    <div class="notif-item type-${esc(n.type)}">
+      <div style="font-weight:600">${esc(n.text)}</div>
+      <div class="notif-meta">
+        <span>${n.type==="exp"?"⚠ "+t("nExpTitle"):n.type==="soon"?"⏳ "+t("nSoonTitle"):n.type==="open"?"🔓 "+t("nOpenTitle"):n.type==="add"?"➕ "+t("nAddTitle"):"🗑 "+t("nDelTitle")}</span>
+        <span>${esc(n.time)}</span>
+      </div>
+    </div>`).join("");
+}
+
+/* =========================================================
+   EXPIRED / DUE POPUP
+========================================================= */
+const ALERTED_EXP_KEYS=new Set();
+const expKeyOf=i=>`${CUR}|${i.row}|${i.exp}|${computeLiveTiming(i).minsLeft<0?"over":"due"}`;
+
+function checkExpiredPopup(storeData,force=false){
+  if(!storeData||!storeData.items)return;
+  const alertItems=storeData.items.filter(isAlertDue);
+  if(!alertItems.length)return;
+
+  const hasNewAlert=alertItems.some(i=>!ALERTED_EXP_KEYS.has(expKeyOf(i)));
+  if(!force&&!hasNewAlert)return;
+
+  alertItems.forEach(i=>ALERTED_EXP_KEYS.add(expKeyOf(i)));
+  syncDailyExpiryNotifs(alertItems);
+
+  g("expList").innerHTML=alertItems.map(i=>`
+    <div class="exp-card" id="exp-card-${i.row}">
+      <div>
+        <b>${esc(i.name)} <span class="pkg-badge ${i.type==="opened"?"opened":"sealed"}">${i.type==="opened"?t("pkgOpened"):t("pkgSealed")}</span> <span class="mu">(SL: ${i.qty})</span></b>
+        <small>HSD: ${esc(i.exp)} · ${stItem(i)}</small>
+      </div>
+      <div class="exp-actions">
+        <button class="btn sm pri" style="background:var(--bd);border-color:var(--bd)" data-act="discardOneExp" data-row="${i.row}" data-name="${esc(i.name)}">
+          <svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>${t("confirmDiscard")}
+        </button>
+      </div>
+    </div>`).join("");
+
+  if(hasNewAlert){
+    const names=alertItems.map(i=>`${i.name} (${stItem(i)})`).join(", ");
+    sendSystemNotification(
+      "⚠ Highlands Coffee · "+t("expPopT"),
+      names,
+      "exp-alert-"+alertItems.map(i=>i.row).join("-")
+    );
+  }
+  const dlg=g("expDlg");
+  const wasOpen=dlg.open;
+  if(!wasOpen)dlg.showModal();
+  if(!wasOpen||hasNewAlert)startExpiredAlarm();
+}
+
+/* =========================================================
+   API
+========================================================= */
+let _activeCalls=0;
+async function call(action,...payload){
+  _activeCalls++;setSyncing(true);
+  try{
+    if(typeof google!=="undefined"&&google.script&&google.script.run){
+      return await new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(err=>{toast(err.message||err,false);no(err)})[action](...payload));
+    }
+    const res=await fetch(API_URL,{method:"POST",mode:"cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({action,payload:JSON.stringify(payload)})});
+    const d=await res.json();if(!d.success)throw new Error(d.error);return d.data;
+  }catch(err){
+    const msg=String(err&&err.message||err);
+    if(S&&/hết hạn đăng nhập|không hợp lệ|unauthorized|invalid token/i.test(msg)){logout();}
+    if(typeof google==="undefined")toast(msg,false);
+    throw err;
+  }finally{
+    _activeCalls=Math.max(0,_activeCalls-1);
+    if(_activeCalls===0)setSyncing(false);
+  }
+}
+async function pool(a,n,f){const o=[];let i=0;await Promise.all(Array(n).fill().map(async()=>{while(i<a.length){const k=i++;o[k]=await f(a[k])}}));return o}
+
+/* =========================================================
+   HELPERS
+========================================================= */
+const getWarn=i=>i.type==="opened"?(STORE?.warnOpened||2):(STORE?.warn||3);
+function rowCls(i){
+  const tm=computeLiveTiming(i);
+  if(tm.minsLeft<0)return"row-exp";
+  if(tm.minsLeft<=1440||tm.days<=getWarn(i))return"row-soon";
+  return"";
+}
+function stItem(i){
+  const tm=computeLiveTiming(i);
+  if(tm.minsLeft<0){
+    const absM=Math.abs(tm.minsLeft);
+    if(tm.hasTime&&absM<1440){
+      const h=Math.floor(absM/60),m=absM%60;
+      return h>0?t("sExpH",h,m):t("sExpH0",Math.max(1,m));
+    }
+    return t("sExpN",Math.max(1,Math.abs(tm.days)));
+  }
+  if(tm.hasTime&&tm.minsLeft<1440){
+    const h=Math.floor(tm.minsLeft/60),m=tm.minsLeft%60;
+    return h>0?t("sLeftH",h,m):t("sLeftH0",Math.max(1,m));
+  }
+  if(tm.days===0)return t("sToday");
+  return t("sLeft",tm.days);
+}
+function advItem(i){
+  const tm=computeLiveTiming(i);
+  if(tm.minsLeft<0)return t("a0");
+  if(tm.minsLeft<=720||tm.days===0)return t("a1");
+  if(tm.days<=getWarn(i))return t("a2");
+  return t("a3");
+}
+const show=id=>["vs","vd"].forEach(v=>g(v).classList.toggle("hide",v!==id));
+function head(){
+  const a=!g("vd").classList.contains("hide");
+  $("#ti").textContent=a?t("adTitle"):STORE?STORE.store.name:"";
+  $("#sub").textContent=a?t("adSub"):STORE?t("code")+": "+STORE.store.code+(STORE.store.email?" · "+STORE.store.email:""):"";
+}
+
+/* =========================================================
+   LOGIN / LOGOUT / SESSION RESTORE
+========================================================= */
+async function login(){
+  const b=g("bl");b.disabled=true;
+  try{
+    S=await call("login",g("u").value.trim(),g("p").value);
+    SW("hsd_sess",S);
+    syncSessionToSW();
+    ALERTED_EXP_KEYS.clear();
+    LAST_ADMIN_NOTIF_SIG="";
+    DM_BANNER_DISMISSED=false;
+    g("vl").classList.add("hide");g("va").classList.remove("hide");
+    appNotif(t("okT"),t("login")+" ✓","success");
+    requestSystemNotificationPermission(true);
+    manageWakeLock();
+    S.role==="admin"?showAdmin():openStore(S.code,false);
+  }catch(e){S=null}finally{b.disabled=false}
+}
+function logout(){
+  stopExpiredAlarm();
+  S=CUR=STORE=null;ADMIN=[];ALERTED_EXP_KEYS.clear();LAST_ADMIN_NOTIF_SIG="";
+  SW("hsd_sess",null);
+  syncSessionToSW();
+  g("va").classList.add("hide");g("vl").classList.remove("hide");g("p").value="";
+  g("notifPanel").classList.add("hide");
+  clearInterval(AR_TIMER);
+  stopCamStream();
+}
+
+/* =========================================================
+   ADMIN & DM NOTIFICATIONS
+========================================================= */
+function notifyDmOnAdminLoad(list){
+  const warnStores=list.filter(x=>x.expired>0||x.soon>0);
+  if(!warnStores.length)return;
+  const totalExp=warnStores.reduce((a,x)=>a+x.expired,0);
+  const totalSoon=warnStores.reduce((a,x)=>a+x.soon,0);
+  const sig=`${warnStores.length}-${totalExp}-${totalSoon}`;
+  if(sig===LAST_ADMIN_NOTIF_SIG)return;
+  LAST_ADMIN_NOTIF_SIG=sig;
+  appNotif(
+    t("dmNotifTitle"),
+    t("dmNotifBody",warnStores.length,totalExp,totalSoon,WARN_DAYS),
+    totalExp>0?"error":"warn",
+    {dur:7500}
+  );
+}
+
+async function showAdmin(silentPoll=false){
+  CUR="admin";show("vd");g("bb").classList.add("hide");head();renderNotifications();
+  if(!ADMIN.length){
+    try{
+      const cached=JSON.parse(P("cache_admin_v3")||"null");
+      if(cached){
+        ADMIN=cached.list||[];
+        MASTER=cached.masterList||[];
+        DM_EMAIL=cached.dmEmail||"";
+        LAST_DM_MAIL=cached.lastDmMail||"";
+        WARN_DAYS=cached.warnDays||3;
+      }
+    }catch(e){}
+  }
+  if(ADMIN.length)renderAdmin();
+  try{
+    const r=await call("getAdmin",S.token);
+    ADMIN=r.list||[];
+    MASTER=r.masterList||[];
+    DM_EMAIL=r.dmEmail||"";
+    LAST_DM_MAIL=r.lastDmMail||"";
+    WARN_DAYS=r.warnDays||3;
+    W("cache_admin_v3",JSON.stringify(r));
+    ADMIN.forEach(x=>{
+      if(x.expired>0)pushNotif("exp",`${x.name} (${x.code}): ${x.expired} SP đã hết hạn`,`adm-exp-${x.code}-${x.expired}`);
+      if(x.soon>0)pushNotif("soon",`${x.name} (${x.code}): ${x.soon} SP sắp hết hạn`,`adm-soon-${x.code}-${x.soon}`);
+    });
+    renderAdmin();
+    notifyDmOnAdminLoad(ADMIN);
+  }catch(e){}
+}
+
+function renderDmBanner(){
+  const el=g("dmAlertBanner");
+  if(!el)return;
+  const warnStores=ADMIN.filter(x=>x.expired>0||x.soon>0);
+  const totalExp=warnStores.reduce((a,x)=>a+x.expired,0);
+  const totalSoon=warnStores.reduce((a,x)=>a+x.soon,0);
+
+  if(DM_BANNER_DISMISSED&&warnStores.length){
+    el.classList.add("hide");
+    return;
+  }
+
+  if(!warnStores.length){
+    if(!DM_EMAIL){
+      el.className="dm-banner is-info";
+      el.innerHTML=`
+        <div class="dm-banner-top">
+          <div class="dm-banner-title">${ic("mail")}<span>${esc(t("dmNoEmailWarn"))}</span></div>
+          <button type="button" class="btn sm op" data-act="goDmContact">${esc(t("dmSetupBtn"))}</button>
+        </div>`;
+      el.classList.remove("hide");
+    }else{
+      el.classList.add("hide");
+    }
+    return;
+  }
+
+  const isDanger=totalExp>0;
+  el.className="dm-banner "+(isDanger?"is-danger":"is-warn");
+  const pills=warnStores.map(s=>`
+    <button type="button" class="dm-store-pill ${s.expired>0?"exp":"soon"}" data-act="open" data-code="${esc(s.code)}">
+      ${esc(s.name)} (${esc(s.code)}): ${s.expired>0?s.expired+" "+t("eS"):""}${s.expired>0&&s.soon>0?" · ":""}${s.soon>0?s.soon+" "+t("sS"):""}
+    </button>`).join("");
+
+  el.innerHTML=`
+    <div class="dm-banner-top">
+      <div class="dm-banner-title">
+        ${ic("alert")}
+        <span>${esc(t("dmAlertTitle",warnStores.length,WARN_DAYS))}</span>
+      </div>
+      <button type="button" class="an-x" data-act="dismissDmBanner" aria-label="Close">×</button>
+    </div>
+    <div class="dm-banner-body">
+      <div>${esc(t("dmAlertBody",totalExp,totalSoon,WARN_DAYS))}</div>
+      <div class="dm-banner-pills">${pills}</div>
+      ${!DM_EMAIL?`<div style="margin-top:8px;color:var(--bd);font-weight:700;font-size:.82rem">⚠ ${esc(t("dmNoEmailWarn"))}</div>`:""}
+    </div>
+    <div class="bs">
+      <button type="button" class="btn sm pri" style="${isDanger?"background:var(--bd);border-color:var(--bd)":"background:var(--wn);border-color:var(--wn)"}" data-act="sendDm">
+        ${ic("mail")}<span>${esc(t("sendDm"))}</span>
+      </button>
+      <button type="button" class="btn sm" data-act="filterWarnStores">
+        ${esc(ADMIN_ONLY_WARN?t("dmShowAll"):t("dmFilterWarn",warnStores.length))}
+      </button>
+      ${!DM_EMAIL?`<button type="button" class="btn sm op" data-act="goDmContact">${esc(t("dmSetupBtn"))}</button>`:""}
+    </div>`;
+  el.classList.remove("hide");
+}
+
+function renderAdmin(){
+  const L=ADMIN;
+  g("a1").textContent=L.length;
+  g("a5").textContent=L.reduce((a,x)=>a+(x.opened||0),0);
+  g("a2").textContent=L.reduce((a,x)=>a+x.soon,0);
+  g("a3").textContent=L.reduce((a,x)=>a+x.expired,0);
+
+  renderDmBanner();
+
+  const viewList=ADMIN_ONLY_WARN?L.filter(x=>x.expired>0||x.soon>0):L;
+  g("la").innerHTML=viewList.map(x=>`<li class="it ${x.expired?"s-b":x.soon?"s-w":x.status==="secondary"?"s-i":""}">
+<div class="m"><b>${esc(x.name)}</b><small>${esc(x.code)} · ${t("last")}: ${esc(x.last||"—")}</small></div>
+<div><div class="pg"><i style="width:${Math.min(100,x.freq/30*100)}%"></i></div><small>${t("freq",x.freq)}</small></div>
+<span class="nm op">${x.opened||0} <small>${t("oS")}</small></span>
+<span class="nm w">${x.soon} <small>${t("sS")}</small></span>
+<span class="nm b">${x.expired} <small>${t("eS")}</small></span>
+<button class="btn sm" data-act="open" data-code="${esc(x.code)}">${t("view")}</button>
+<button class="btn sm sq" data-act="mail" data-code="${esc(x.code)}" aria-label="Email">${ic("mail")}</button></li>`).join("");
+
+  g("lms").innerHTML=MASTER.map(n=>`<li class="it"><div class="m"><b>${esc(n)}</b></div><button class="btn sm sq dg" data-act="delM" data-name="${esc(n)}" aria-label="${t("del")}">${ic("trash")}</button></li>`).join("");
+
+  const dmCard=g("dmContactCard");
+  if(dmCard){
+    dmCard.innerHTML=`
+      <div class="c" style="border-inline-start:4px solid var(--op);margin-bottom:14px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div>
+            <b style="font-size:.95rem">${esc(t("dmEmailTitle"))}</b>
+            <div class="mu" style="font-size:.8rem">${esc(t("dmEmailSub"))}</div>
+          </div>
+          ${LAST_DM_MAIL?`<small class="mu">${esc(t("dmLastSent",LAST_DM_MAIL))}</small>`:""}
+        </div>
+        <div class="bs">
+          <input id="dmEmailInput" type="text" value="${esc(DM_EMAIL)}" placeholder="${esc(t("dmEmailPh"))}" style="flex:2 1 240px;width:auto">
+          <button class="btn sm pri" style="background:var(--op);border-color:var(--op)" data-act="saveDmEmail">${esc(t("save"))}</button>
+          <button class="btn sm" data-act="sendDm">${ic("mail")}<span>${esc(t("sendDm"))}</span></button>
+        </div>
+      </div>`;
+  }
+
+  g("lc").innerHTML=L.map(x=>`<li class="it"><div class="m"><b>${esc(x.name)}</b><small>${esc(x.code)}</small></div>
+<input id="em-${esc(x.code)}" value="${esc(x.email)}" aria-label="Email" style="flex:2 1 200px;width:auto">
+<button class="btn sm pri" data-act="saveC" data-code="${esc(x.code)}">${t("save")}</button></li>`).join("");
+}
+
+/* =========================================================
+   STORE VIEW & SECONDARY HSD
+========================================================= */
+let sortBy="days",sortDir=1,filterMode="all",typeFilter="all",searchQ="",SEL=new Set();
+let addMode="sealed",formOffset={hours:0,days:0};
+
+function updateAddModeUI(){
+  $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===addMode));
+  const box=g("openedFields"),lbl=g("lblExpDate"),btn=g("btnAdd");
+  if(box)box.classList.toggle("hide",addMode!=="opened");
+  if(lbl)lbl.textContent=addMode==="opened"?t("expOpened"):t("exp");
+  if(btn)btn.style.background=addMode==="opened"?"var(--op)":"";
+  if(btn)btn.style.borderColor=addMode==="opened"?"var(--op)":"";
+  if(addMode==="opened"){
+    const p=nowParts();
+    if(g("io")&&!g("io").value)g("io").value=p.iso;
+    if(g("iot")&&!g("iot").value)g("iot").value=p.time;
+  }
+}
+
+function recalcFormExpFromOffset(){
+  if(!formOffset.hours&&!formOffset.days)return;
+  const p=nowParts();
+  const baseD=g("io").value||p.iso;
+  const baseT=g("iot").value||p.time;
+  g("io").value=baseD;
+  g("iot").value=baseT;
+  const res=addOffsetDT(baseD,baseT,formOffset.hours,formOffset.days);
+  g("ie").value=res.iso;
+  g("iet").value=res.time;
+}
+
+async function openStore(code,adm){
+  CUR=code;show("vs");g("bb").classList.toggle("hide",!adm);
+  if(STORE&&String(STORE.store.code)!==String(code))STORE=null;
+
+  if(!STORE){
+    try{
+      const cached=JSON.parse(P("cache_store_"+code)||"null");
+      if(cached&&cached.store)STORE=cached;
+    }catch(e){}
+  }
+  if(STORE){
+    renderStore();head();
+    checkExpiredPopup(STORE,false);
+  }else g("ls").innerHTML="";
+  renderNotifications();
+
+  try{
+    const fresh=await call("getStore",S.token,code);
+    STORE=fresh;
+    W("cache_store_"+code,JSON.stringify(fresh));
+    syncDailyExpiryNotifs(STORE.items);
+    renderStore();head();
+    const exp=STORE.items.filter(i=>computeLiveTiming(i).minsLeft<0).length;
+    const soon=STORE.items.filter(i=>{const tm=computeLiveTiming(i);return tm.minsLeft>=0&&(tm.minsLeft<=1440||tm.days<=getWarn(i))}).length;
+    checkExpiredPopup(STORE,false);
+    if(exp>0)appNotif(t("nExpTitle"),t("notifSummaryExp",exp),"error",{dur:6500,silent:true});
+    else if(soon>0)appNotif(t("nSoonTitle"),t("notifSummarySoon",soon),"warn",{dur:5000});
+  }catch(e){}
+}
+
+function getVisibleItems(){
+  if(!STORE)return[];
+  let arr=(STORE.items||[]).slice();
+  if(typeFilter==="sealed")arr=arr.filter(i=>i.type!=="opened");
+  else if(typeFilter==="opened")arr=arr.filter(i=>i.type==="opened");
+
+  if(filterMode==="exp")arr=arr.filter(i=>computeLiveTiming(i).minsLeft<0);
+  else if(filterMode==="soon")arr=arr.filter(i=>{const tm=computeLiveTiming(i);return tm.minsLeft>=0&&(tm.minsLeft<=1440||tm.days<=getWarn(i))});
+  else if(filterMode==="ok")arr=arr.filter(i=>{const tm=computeLiveTiming(i);return tm.minsLeft>1440&&tm.days>getWarn(i)});
+
+  if(searchQ){const q=searchQ.toLowerCase();arr=arr.filter(i=>String(i.name).toLowerCase().includes(q));}
+  arr.sort((a,b)=>{
+    let av,bv;
+    if(sortBy==="name"){av=String(a.name).toLowerCase();bv=String(b.name).toLowerCase()}
+    else if(sortBy==="qty"){av=Number(a.qty)||0;bv=Number(b.qty)||0}
+    else{av=computeLiveTiming(a).minsLeft;bv=computeLiveTiming(b).minsLeft}
+    return (av<bv?-1:av>bv?1:0)*sortDir;
+  });
+  return arr;
+}
+
+function renderStore(){
+  const r=STORE,all=r.items||[];
+  const sealedCnt=all.filter(i=>i.type!=="opened").length;
+  const openedCnt=all.filter(i=>i.type==="opened").length;
+  const soonCnt=all.filter(i=>{const tm=computeLiveTiming(i);return tm.minsLeft>=0&&(tm.minsLeft<=1440||tm.days<=getWarn(i))}).length;
+  const expCnt=all.filter(i=>computeLiveTiming(i).minsLeft<0).length;
+
+  g("k1").textContent=all.length;
+  g("k1sub").textContent=`${sealedCnt} ${t("tabSealed").toLowerCase()} · ${openedCnt} ${t("pkgOpened").toLowerCase()}`;
+  g("k4").textContent=openedCnt;
+  g("k2").textContent=soonCnt;
+  g("k3").textContent=expCnt;
+
+  g("cntAll").textContent=all.length;
+  g("cntSealed").textContent=sealedCnt;
+  g("cntOpened").textContent=openedCnt;
+
+  $$(".k-card[data-kpi]").forEach(c=>{
+    const k=c.dataset.kpi;
+    const isAct=(k==="all"&&typeFilter==="all"&&filterMode==="all")
+              ||(k==="opened"&&typeFilter==="opened"&&filterMode==="all")
+              ||(k==="soon"&&filterMode==="soon")
+              ||(k==="exp"&&filterMode==="exp");
+    c.classList.toggle("active",isAct);
+  });
+
+  const pl=g("pl"),mp=r.masterProducts||[];
+  if(pl.childElementCount!==mp.length)pl.innerHTML=mp.map(p=>`<option value="${esc(p)}">`).join("");
+
+  const arr=getVisibleItems();
+
+  $$(".tbl th[data-sort]").forEach(th=>{
+    th.classList.toggle("asc",th.dataset.sort===sortBy&&sortDir===1);
+    th.classList.toggle("desc",th.dataset.sort===sortBy&&sortDir===-1);
+  });
+  $$(".type-tab[data-type]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.type===typeFilter));
+  $$(".chip[data-filter]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.filter===filterMode));
+
+  g("ls").innerHTML=arr.length?arr.map(i=>{
+    const sel=SEL.has(String(i.row));
+    const isOpened=i.type==="opened";
+    const expParts=String(i.exp||"—").split(/\s+/);
+    const expDatePart=expParts[0]||"—";
+    const expTimePart=expParts[1]||"";
+    const pkgBadge=isOpened
+      ? `<span class="pkg-badge opened">🔓 ${t("pkgOpened")}${i.openedDate?" · "+t("openedAt",esc(i.openedDate)):""}</span>`
+      : `<span class="pkg-badge sealed">📦 ${t("pkgSealed")}</span>`;
+    return `
+    <tr class="${rowCls(i)} ${sel?"is-sel":""}">
+      <td class="col-chk"><input type="checkbox" data-sel="${i.row}" ${sel?"checked":""} aria-label="select"></td>
+      <td class="col-name">
+        <span class="prod-title">${esc(i.name)}</span>
+        <div class="prod-meta">${pkgBadge}<span class="act-hint">· ${advItem(i)}</span></div>
+      </td>
+      <td class="col-exp">
+        <span class="exp-pill">
+          <svg class="i" style="width:14px;height:14px;opacity:.75"><use href="#i-cal"/></svg>
+          <span>${esc(expDatePart)}</span>
+          ${expTimePart?`<span class="time-tag">${esc(expTimePart)}</span>`:""}
+        </span>
+      </td>
+      <td class="col-qty" style="text-align:center">
+        <div class="q">
+          <button data-act="dq" data-row="${i.row}" data-d="-1" aria-label="-">−</button>
+          <input type="number" value="${i.qty}" data-row="${i.row}" aria-label="${t("qty")}">
+          <button data-act="dq" data-row="${i.row}" data-d="1" aria-label="+">+</button>
+        </div>
+      </td>
+      <td class="col-st"><span class="st-badge">${stItem(i)}</span></td>
+      <td class="col-act" style="text-align:right">
+        <div class="row-actions">
+          ${!isOpened?`<button class="btn sm op" data-act="promptOpen" data-row="${i.row}" title="${t("openModalT")}"><svg class="i" style="width:14px;height:14px"><use href="#i-unlock"/></svg>${t("btnOpenPkg")}</button>`:""}
+          <button class="btn sm sq dg" data-act="del" data-row="${i.row}" aria-label="${t("del")}">${ic("trash")}</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="6" class="em">${all.length?t("noMatch"):t("empty")}</td></tr>`;
+
+  updateBatchBar();
+}
+
+function updateBatchBar(){
+  const n=SEL.size,bar=g("batchBar");
+  if(bar){
+    bar.classList.toggle("hide",n===0);
+    g("batchCount").textContent=t("selected",n);
+  }
+  const hd=g("selAllChk");
+  if(hd&&STORE){
+    const vis=getVisibleItems().map(i=>String(i.row));
+    const selVis=vis.filter(r=>SEL.has(r)).length;
+    hd.checked=vis.length>0&&selVis===vis.length;
+    hd.indeterminate=selVis>0&&selVis<vis.length;
+  }
+}
+
+function applyNewItems(newItems){
+  if(!STORE||!Array.isArray(newItems))return;
+  STORE.items=newItems;
+  W("cache_store_"+CUR,JSON.stringify(STORE));
+  renderStore();
+  checkExpiredPopup(STORE,false);
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+async function add(){
+  const n=g("in").value.trim();
+  const expDate=g("ie").value;
+  const expTime=g("iet").value;
+  const qVal=Math.max(1,Number(g("iq").value)||1);
+  if(!n||!expDate)return toast(t("need"),false);
+
+  const expFormatted=buildExpPayload(expDate,expTime);
+  const p=nowParts();
+  const openedAtFormatted=addMode==="opened"?buildExpPayload(g("io").value||p.iso,g("iot").value||p.time):"";
+
+  if(STORE){
+    const dup=STORE.items.find(i=>String(i.name).toLowerCase()===n.toLowerCase()&&String(i.exp)===expFormatted&&(i.type||"sealed")===addMode);
+    if(dup&&!confirm(t("dupMsg",n,addMode==="opened"?t("pkgOpened"):t("pkgSealed"),expFormatted)))return;
+  }
+  const btn=g("btnAdd");btn.disabled=true;
+  try{
+    const r=await call("addItem",S.token,CUR,{
+      name:n,
+      exp:expFormatted,
+      qty:qVal,
+      type:addMode,
+      openedDate:openedAtFormatted
+    });
+    const label=addMode==="opened"?`${n} [${t("pkgOpened")}]`:n;
+    pushNotif("add",t("nAdded",label,qVal,expFormatted));
+    appNotif(t("nAddTitle"),t("nAdded",label,qVal,expFormatted),"success");
+    g("in").value="";g("ie").value="";g("iet").value="";g("iq").value=1;
+    formOffset={hours:0,days:0};
+    $$("#formPresets .preset-pill").forEach(pill=>pill.classList.remove("active"));
+    if(r&&r.items)applyNewItems(r.items);
+    else openStore(CUR,S.role==="admin");
+  }finally{btn.disabled=false}
+}
+
+let openingRow=null,modalOffset={hours:0,days:3};
+function promptOpen(row){
+  const it=STORE?.items.find(i=>String(i.row)===String(row));
+  if(!it)return;
+  openingRow=it.row;
+  g("opProdName").textContent=`${it.name} (${t("pkgSealed")}: ${it.qty} · HSD gốc: ${it.exp})`;
+  const qIn=g("opQtyInput");
+  qIn.removeAttribute("max");
+  qIn.value=1;
+
+  const p=nowParts();
+  g("opOpenDate").value=p.iso;
+  g("opOpenTime").value=p.time;
+
+  modalOffset={hours:0,days:3};
+  $$("#opModalPresets .preset-pill").forEach(pill=>pill.classList.toggle("active",pill.dataset.odays==="3"));
+  recalcModalExpFromOffset();
+  g("openPkgDlg").showModal();
+}
+function recalcModalExpFromOffset(){
+  if(!modalOffset.hours&&!modalOffset.days)return;
+  const p=nowParts();
+  const baseD=g("opOpenDate").value||p.iso;
+  const baseT=g("opOpenTime").value||p.time;
+  const res=addOffsetDT(baseD,baseT,modalOffset.hours,modalOffset.days);
+  g("opExpDate").value=res.iso;
+  g("opExpTime").value=res.time;
+}
+async function confirmOpenPkg(){
+  if(!openingRow)return;
+  const expDate=g("opExpDate").value;
+  const expTime=g("opExpTime").value;
+  if(!expDate)return toast(t("need"),false);
+
+  const qty=Math.max(1,Number(g("opQtyInput").value)||1);
+  const expFormatted=buildExpPayload(expDate,expTime);
+  const p=nowParts();
+  const openedAtFormatted=buildExpPayload(g("opOpenDate").value||p.iso,g("opOpenTime").value||p.time);
+
+  const it=STORE?.items.find(i=>String(i.row)===String(openingRow));
+  const btn=g("btnConfirmOpen");btn.disabled=true;
+  try{
+    let r;
+    try{
+      r=await call("openPackage",S.token,CUR,openingRow,expFormatted,qty,openedAtFormatted);
+    }catch(err){
+      if(String(err&&err.message||err).includes("Hành động không hợp lệ")&&it){
+        const remain=Math.max(0,(Number(it.qty)||1)-qty);
+        await call("updateItemQty",S.token,openingRow,remain);
+        r=await call("addItem",S.token,CUR,{name:it.name,exp:expFormatted,qty:qty,type:"opened",openedDate:openedAtFormatted});
+        r.msg=`Đã khui ${qty} "${it.name}" (HSD phụ: ${expFormatted})`;
+      }else{
+        throw err;
+      }
+    }
+    g("openPkgDlg").close();
+    if(it)pushNotif("open",t("nOpened",it.name,qty,expFormatted));
+    appNotif(t("nOpenTitle"),r.msg,"success");
+    if(r&&r.items)applyNewItems(r.items);
+    else openStore(CUR,S.role==="admin");
+  }finally{btn.disabled=false}
+}
+
+const qt={};
+async function setQty(row,v){
+  v=Number(v);const it=STORE.items.find(i=>i.row==row);if(!it)return;
+  if(!(v>0)){
+    if(PREF.confirmDel&&!confirm(t("zero")))return renderStore();
+    const r=await call("updateItemQty",S.token,row,v);
+    toast(r.msg);
+    if(r&&r.items)applyNewItems(r.items);
+    else openStore(CUR,S.role==="admin");
+    return;
+  }
+  it.qty=v;renderStore();clearTimeout(qt[row]);
+  qt[row]=setTimeout(async()=>{
+    try{
+      const r=await call("updateItemQty",S.token,row,v);
+      if(r&&r.items)applyNewItems(r.items);
+    }catch(e){openStore(CUR,S.role==="admin")}
+  },450);
+}
+async function del(row){
+  if(PREF.confirmDel&&!confirm(t("cd")))return;
+  const it=STORE.items.find(i=>i.row==row);
+  const r=await call("removeItem",S.token,row);
+  if(it)pushNotif("del",t("nRemoved",it.name));
+  appNotif(t("nDelTitle"),it?it.name:"","info");
+  if(r&&r.items)applyNewItems(r.items);
+  else openStore(CUR,S.role==="admin");
+}
+async function batchDel(){
+  if(!SEL.size)return;
+  if(PREF.confirmDel&&!confirm(t("confirmBatchDel",SEL.size)))return;
+  const rows=[...SEL];
+  const r=await call("batchRemove",S.token,CUR,rows);
+  SEL.clear();
+  appNotif(t("nDelTitle"),t("nRemovedN",r.count||rows.length),"success");
+  if(r&&r.items)applyNewItems(r.items);
+  else openStore(CUR,S.role==="admin");
+}
+async function addM(){const v=g("mn").value.trim();if(!v)return;await call("addMasterProduct",S.token,v);g("mn").value="";toast(t("saved"));showAdmin()}
+async function delM(n){if(!confirm(t("cm",n)))return;await call("removeMasterProduct",S.token,n);toast(t("deleted"));showAdmin()}
+async function saveC(c){await call("updateEmail",S.token,c,g("em-"+c).value);toast(t("saved"))}
+async function saveDmEmail(){
+  const inp=g("dmEmailInput");
+  if(!inp)return;
+  const r=await call("updateDmEmail",S.token,inp.value.trim());
+  DM_EMAIL=r.dmEmail||"";
+  renderAdmin();
+  toast(t("saved"));
+}
+async function sendDm(){
+  if(!DM_EMAIL){
+    toast(t("dmNeedEmail"),false);
+    A.goDmContact();
+    return;
+  }
+  const btn=g("btnSendDm");
+  if(btn)btn.disabled=true;
+  try{
+    const r=await call("sendDmMail",S.token);
+    toast(r.msg,r.ok);
+    if(r.lastDmMail){
+      LAST_DM_MAIL=r.lastDmMail;
+      renderAdmin();
+    }
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+async function mail(c){const r=await call("sendMail",S.token,c||CUR);toast(r.msg,r.ok)}
+async function sendAll(){if(!confirm(t("ca")))return;const r=await call("sendAll",S.token);toast(r.msg);showAdmin()}
+
+/* =========================================================
+   CAMERA EXPIRY SCANNER
+========================================================= */
+let camState={stream:null,worker:null,busy:false,timer:null,done:false};
+
+async function loadTesseract(){
+  if(window.Tesseract)return window.Tesseract;
+  await new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";
+    s.onload=res;
+    s.onerror=()=>rej(new Error("Tesseract load failed"));
+    document.head.appendChild(s);
+  });
+  return window.Tesseract;
+}
+function setCamStatus(msg,cls){
+  const el=g("camStatus");
+  if(!el)return;
+  el.textContent=msg||"";
+  el.className="cam-status"+(cls?" "+cls:"");
+}
+function stopCamStream(){
+  clearInterval(camState.timer);camState.timer=null;
+  if(camState.stream){
+    camState.stream.getTracks().forEach(tr=>tr.stop());
+    camState.stream=null;
+  }
+  const v=g("camVideo");
+  if(v)v.srcObject=null;
+}
+function closeScanner(){
+  camState.done=true;
+  stopCamStream();
+  const dlg=g("camDlg");
+  if(dlg&&dlg.open)dlg.close();
+}
+async function openScanner(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    toast(t("camNoSupport"),false);return;
+  }
+  const dlg=g("camDlg");
+  camState.done=false;camState.busy=false;
+  if(!dlg.open)dlg.showModal();
+  setCamStatus(t("camStatusLoading"));
+  try{
+    const T=await loadTesseract();
+    setCamStatus(t("camStatusStarting"));
+    if(!camState.worker){
+      camState.worker=await T.createWorker("eng");
+    }
+    const stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},
+      audio:false
+    });
+    camState.stream=stream;
+    const v=g("camVideo");
+    v.srcObject=stream;
+    v.muted=true;
+    await v.play();
+    setCamStatus(t("camStatusScanning"));
+    clearInterval(camState.timer);
+    camState.timer=setInterval(()=>camTick(false),1100);
+  }catch(e){
+    setCamStatus((t("camError")||"")+": "+(e&&e.message||e),"err");
+    appNotif(t("errT"),t("camError"),"error");
+  }
+}
+function grabFrame(maxW=1000){
+  const v=g("camVideo");
+  if(!v||!v.videoWidth)return null;
+  const scale=Math.min(1,maxW/v.videoWidth);
+  const c=document.createElement("canvas");
+  c.width=Math.round(v.videoWidth*scale);
+  c.height=Math.round(v.videoHeight*scale);
+  c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+  return c;
+}
+async function camTick(force){
+  if(camState.done||camState.busy||!camState.stream||!camState.worker)return;
+  camState.busy=true;
+  if(force)setCamStatus(t("camProcessing"));
+  try{
+    const canvas=grabFrame(1000);
+    if(!canvas)return;
+    const {data}=await camState.worker.recognize(canvas);
+    const dt=extractDate(data&&data.text||"");
+    if(dt){
+      camState.done=true;
+      const iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+      g("ie").value=iso;
+      const txt=`${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")}/${dt.getFullYear()}`;
+      setCamStatus(t("camFound",txt),"ok");
+      appNotif(t("okT"),t("camFound",txt),"success");
+      setTimeout(closeScanner,600);
+    }else if(force){
+      setCamStatus(t("camStatusScanning"));
+    }
+  }catch(e){}
+  finally{camState.busy=false}
+}
+function mk(y,mo,d){
+  if(y<2000||y>2100||mo<1||mo>12||d<1||d>31)return null;
+  const dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;
+  return dt;
+}
+function parseDatesFrom(str,out){
+  let m;
+  const reDMY=/(\d{1,2})\s*[\/\-\.]\s*(\d{1,2})\s*[\/\-\.]\s*(\d{2,4})/g;
+  while((m=reDMY.exec(str))){
+    const d=+m[1],mo=+m[2];let y=+m[3];if(y<100)y+=(y<50?2000:1900);
+    const dt=mk(y,mo,d);if(dt)out.push(dt);
+  }
+  const reYMD=/(\d{4})\s*[\/\-\.]\s*(\d{1,2})\s*[\/\-\.]\s*(\d{1,2})/g;
+  while((m=reYMD.exec(str))){
+    const y=+m[1],mo=+m[2],d=+m[3];
+    const dt=mk(y,mo,d);if(dt)out.push(dt);
+  }
+  const reSpace=/(\d{1,2})\s+(\d{1,2})\s+(\d{4})/g;
+  while((m=reSpace.exec(str))){
+    const d=+m[1],mo=+m[2],y=+m[3];
+    const dt=mk(y,mo,d);if(dt)out.push(dt);
+  }
+}
+function extractDate(raw){
+  if(!raw)return null;
+  let text=String(raw).replace(/[OQ]/g,"0").replace(/[Il|]/g,"1");
+  const KW=/(HSD|H\.S\.D|EXP|BBE|HẠN|HAN|USE\s*BY|BEST\s*BEFORE|SD)/i;
+  const lines=text.split(/\n+/);
+  const high=[],low=[];
+  lines.forEach(line=>{
+    const arr=[];
+    parseDatesFrom(line,arr);
+    if(arr.length){
+      if(KW.test(line))high.push(...arr);
+      else low.push(...arr);
+    }
+  });
+  const t0=new Date();t0.setHours(0,0,0,0);
+  const pickFuture=arr=>{
+    const v=arr.filter(d=>d>=t0&&d.getFullYear()<=t0.getFullYear()+10).sort((a,b)=>b-a);
+    return v[0]||null;
+  };
+  return pickFuture(high)||pickFuture(low);
+}
+
+/* =========================================================
+   EXPORT (EXCEL & PDF)
+========================================================= */
+const XL="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",JS="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",AT="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";
+const ld={},load=s=>ld[s]||(ld[s]=new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.onload=ok;e.onerror=()=>{delete ld[s];no(new Error("Network error"))};document.head.append(e)}));
+let FB;
+const fontB64=async()=>FB||(FB=await(async()=>{const b=new Uint8Array(await(await fetch("https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/fonts/Roboto/Roboto-Regular.ttf")).arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)})());
+const hdr=m=>[t("no"),...(m?[t("store")]:[]),t("prod"),t("pkgType"),t("openedAtLbl"),t("rec"),t("exp"),t("qty"),t("status"),t("act")];
+const body=(a,m)=>a.map((i,n)=>[
+  n+1,
+  ...(m?[i.storeCode+" - "+i.storeName]:[]),
+  i.name,
+  i.type==="opened"?t("pkgOpened"):t("pkgSealed"),
+  i.type==="opened"?(i.openedDate||"—"):"—",
+  i.rec||"—",
+  i.exp,
+  Number(i.qty)||1,
+  stItem(i),
+  advItem(i)
+]);
+const tot=a=>a.reduce((s,i)=>s+(Number(i.qty)||0),0);
+const sh=()=>[t("no"),t("code"),t("store"),"Email",t("freqL"),t("last"),t("kTotal"),t("kOpened"),t("kSoon"),t("kExp")];
+const sr=(x,n)=>[n+1,x.code,x.name,x.email,t("freq",x.freq),x.last||"—",x.total,x.opened||0,x.soon,x.expired];
+async function allItems(){
+  const rs=await pool(ADMIN,6,x=>call("getStore",S.token,x.code));
+  return rs.flatMap((r,k)=>(r.items||[]).map(i=>({...i,storeCode:ADMIN[k].code,storeName:ADMIN[k].name}))).sort((a,b)=>computeLiveTiming(a).minsLeft-computeLiveTiming(b).minsLeft);
+}
+async function exp(k,all){
+  let items;
+  if(all){if(!ADMIN.length)return toast(t("noData"),false);toast(t("building"));items=await allItems()}
+  else items=(STORE?STORE.items:[]).map(i=>({...i,storeCode:STORE.store.code,storeName:STORE.store.name}));
+  if(!items.length)return toast(t("noData"),false);
+  const q=all?7:6,hd=hdr(all),rows=body(items,all),T=Array(hd.length).fill("");T[q-3]=t("total");T[q]=tot(items);
+  const d=new Date(),p=n=>String(n).padStart(2,"0"),title=t("rTitle");
+  const sub=(all?t("kStores")+": "+ADMIN.length:STORE.store.name+" ("+STORE.store.code+")")+"   "+d.toLocaleString(LG==="vi"?"vi-VN":"en-GB")+"   "+t("kTotal")+": "+items.length;
+  const f=(all?"All":STORE.store.code)+"_"+p(d.getDate())+"-"+p(d.getMonth()+1)+"-"+d.getFullYear();
+  try{
+    if(k==="x"){
+      await load(XL);
+      const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([[title],[sub],[],hd,...rows,[],T]);
+      ws["!cols"]=hd.map(()=>({wch:20}));XLSX.utils.book_append_sheet(wb,ws,"HSD");
+      if(all){const w2=XLSX.utils.aoa_to_sheet([sh(),...ADMIN.map(sr)]);w2["!cols"]=sh().map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,w2,t("store"))}
+      XLSX.writeFile(wb,"HSD_"+f+".xlsx");
+    }else{
+      toast(t("building"));
+      const fb=(await Promise.all([load(JS).then(()=>load(AT)),fontB64()]))[1];
+      const doc=new jspdf.jsPDF("l","mm","a4");
+      doc.addFileToVFS("R.ttf",fb);doc.addFont("R.ttf","R","normal");doc.setFont("R");
+      doc.setFillColor(166,25,46);doc.rect(0,0,297,24,"F");doc.setTextColor(255);doc.setFontSize(14);doc.text("HIGHLANDS COFFEE - "+title,14,11);doc.setFontSize(9);doc.text(sub,14,18);
+      const s0={font:"R",fontSize:8,cellPadding:2.2},hs={fillColor:[61,35,20]};let y=30;
+      if(all){doc.autoTable({startY:y,head:[sh()],body:ADMIN.map(sr),styles:s0,headStyles:hs});y=doc.lastAutoTable.finalY+8}
+      doc.autoTable({startY:y,head:[hd],body:[...rows,T],styles:s0,headStyles:hs,didParseCell:c=>{
+        if(c.section!=="body")return;const i=items[c.row.index];
+        if(!i){c.cell.styles.fillColor=[242,234,224];return}
+        const tm=computeLiveTiming(i);
+        if(c.column.index>q)c.cell.styles.textColor=tm.minsLeft<0?[166,25,46]:(tm.minsLeft<=1440||tm.days<=3)?[180,83,9]:[21,128,61];
+      }});
+      doc.save("HSD_"+f+".pdf");
+    }
+    toast(t("done2"));
+  }catch(e){toast(e.message,false)}
+}
+
+/* =========================================================
+   ACTION DISPATCHER
+========================================================= */
+const A={
+  set:()=>{syncPrefControls();g("dlg").showModal()},
+  cl:()=>{if(!g("expDlg").open)stopExpiredAlarm();g("dlg").close()},
+  th:b=>applyTheme(b.dataset.th),
+  lg:b=>{LG=b.dataset.lg;W("lg",LG);applyLang()},
+  out:logout,bk:showAdmin,add,
+  dq:b=>{const it=STORE.items.find(i=>i.row==b.dataset.row);if(it)setQty(b.dataset.row,it.qty+Number(b.dataset.d))},
+  del:b=>del(b.dataset.row),
+  promptOpen:b=>promptOpen(b.dataset.row),
+  closeOpenModal:()=>g("openPkgDlg").close(),
+  confirmOpenPkg,
+  setAddMode:b=>{addMode=b.dataset.mode;updateAddModeUI()},
+  kpiClick:b=>{
+    const k=b.dataset.kpi;
+    if(k==="all"){typeFilter="all";filterMode="all";}
+    else if(k==="opened"){typeFilter="opened";filterMode="all";}
+    else if(k==="soon"){filterMode="soon";}
+    else if(k==="exp"){
+      filterMode="exp";
+      if(STORE)checkExpiredPopup(STORE,true);
+    }
+    renderStore();
+  },
+  typeFilt:b=>{typeFilter=b.dataset.type;renderStore()},
+  mail:b=>mail(b.dataset.code),all:sendAll,sendDm,saveDmEmail,
+  open:b=>openStore(b.dataset.code,true),
+  addM,delM:b=>delM(b.dataset.name),saveC:b=>saveC(b.dataset.code),
+  exp:b=>exp(b.dataset.k,b.dataset.all==="1"),
+  tab:b=>{$$(".tb button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".pn").forEach(p=>p.classList.toggle("hide",p.id!==b.dataset.p))},
+  goDmContact:()=>{
+    $$(".tb button").forEach(x=>x.setAttribute("aria-selected",x.dataset.p==="p3"));
+    $$(".pn").forEach(p=>p.classList.toggle("hide",p.id!=="p3"));
+    setTimeout(()=>g("dmEmailInput")?.focus(),50);
+  },
+  filterWarnStores:()=>{ADMIN_ONLY_WARN=!ADMIN_ONLY_WARN;renderAdmin()},
+  dismissDmBanner:()=>{DM_BANNER_DISMISSED=true;g("dmAlertBanner")?.classList.add("hide")},
+
+  toggleBell:()=>{
+    const p=g("notifPanel");
+    const willOpen=p.classList.contains("hide");
+    p.classList.toggle("hide");
+    if(willOpen){loadNotifs();NOTIFS.forEach(n=>n.read=true);saveNotifs();g("btnBell").classList.remove("has-new")}
+  },
+  clearNotif:()=>{NOTIFS=[];saveNotifs()},
+
+  stopAlarmBtn:()=>stopExpiredAlarm(),
+  testExpAlarm:()=>{
+    if(ALARM_TIMER){stopExpiredAlarm();return;}
+    startExpiredAlarm();
+    appNotif(t("nExpTitle"),t("expPopT"),"error",{dur:5000,silent:true});
+  },
+
+  discardOneExp:async b=>{
+    const row=b.dataset.row,name=b.dataset.name;
+    b.disabled=true;
+    try{
+      const r=await call("removeItem",S.token,row);
+      pushNotif("del",t("nRemoved",name));
+      appNotif(t("nDelTitle"),name,"success");
+      const card=g("exp-card-"+row);if(card)card.remove();
+      if(!g("expList").children.length){stopExpiredAlarm();g("expDlg").close();}
+      if(r&&r.items)applyNewItems(r.items);
+      else openStore(CUR,S.role==="admin");
+    }catch(e){b.disabled=false}
+  },
+  removeAllExp:async()=>{
+    stopExpiredAlarm();
+    if(!STORE||!STORE.items)return;
+    const targets=STORE.items.filter(isAlertDue);
+    if(!targets.length)return g("expDlg").close();
+    const r=await call("batchRemove",S.token,CUR,targets.map(i=>i.row));
+    targets.forEach(item=>pushNotif("del",t("nRemoved",item.name)));
+    g("expDlg").close();
+    appNotif(t("nDelTitle"),t("nRemovedN",targets.length),"success");
+    if(r&&r.items)applyNewItems(r.items);
+    else openStore(CUR,S.role==="admin");
+  },
+  keepAllExp:()=>{stopExpiredAlarm();g("expDlg").close()},
+
+  reqSysNotif:()=>requestSystemNotificationPermission(false),
+  testNotif:()=>{
+    appNotif(t("testNotif"),t("testBody"),"info",{dur:PREF.dur});
+    sendSystemNotification("Highlands Coffee · Check HSD",t("testBody"),"test-notif");
+  },
+  filt:b=>{filterMode=b.dataset.filter;renderStore()},
+  refresh:()=>{if(S&&CUR){toast(t("refreshed"));openStore(CUR,S.role==="admin")}},
+  selAll:()=>{getVisibleItems().forEach(i=>SEL.add(String(i.row)));renderStore()},
+  batchClear:()=>{SEL.clear();renderStore()},
+  batchDel,
+
+  scan:()=>openScanner(),
+  camClose:()=>closeScanner(),
+  camCapture:()=>camTick(true)
+};
+
+/* =========================================================
+   EVENT WIRING
+========================================================= */
+document.addEventListener("click",e=>{
+  const panel=g("notifPanel");
+  if(panel&&!panel.classList.contains("hide")&&!e.target.closest(".notif-wrap")){
+    panel.classList.add("hide");
+  }
+  const stab=e.target.closest("[data-stab]");
+  if(stab){
+    $$("[data-stab]").forEach(b=>b.setAttribute("aria-selected",b===stab));
+    $$(".set-pane").forEach(p=>p.classList.toggle("hide",p.id!=="st-"+stab.dataset.stab));
+    return;
+  }
+  const pb=e.target.closest("[data-pref-btn]");
+  if(pb){PREF[pb.dataset.prefBtn]=pb.dataset.val;savePref();return}
+  const th=e.target.closest(".tbl th[data-sort]");
+  if(th){
+    const k=th.dataset.sort;
+    if(sortBy===k)sortDir=-sortDir;else{sortBy=k;sortDir=1}
+    renderStore();return;
+  }
+  const b=e.target.closest("[data-act]");
+  if(b&&A[b.dataset.act])A[b.dataset.act](b);
+});
+
+$("#formPresets").addEventListener("click",e=>{
+  const btn=e.target.closest(".preset-pill");
+  if(!btn)return;
+  $$("#formPresets .preset-pill").forEach(p=>p.classList.toggle("active",p===btn));
+  formOffset={hours:Number(btn.dataset.fhours)||0,days:Number(btn.dataset.fdays)||0};
+  recalcFormExpFromOffset();
+});
+$("#io").addEventListener("change",recalcFormExpFromOffset);
+$("#iot").addEventListener("change",recalcFormExpFromOffset);
+$("#ie").addEventListener("input",()=>{
+  formOffset={hours:0,days:0};
+  $$("#formPresets .preset-pill").forEach(p=>p.classList.remove("active"));
+});
+$("#iet").addEventListener("input",()=>{
+  formOffset={hours:0,days:0};
+  $$("#formPresets .preset-pill").forEach(p=>p.classList.remove("active"));
+});
+
+$("#opModalPresets").addEventListener("click",e=>{
+  const btn=e.target.closest(".preset-pill");
+  if(!btn)return;
+  $$("#opModalPresets .preset-pill").forEach(p=>p.classList.toggle("active",p===btn));
+  modalOffset={hours:Number(btn.dataset.ohours)||0,days:Number(btn.dataset.odays)||0};
+  recalcModalExpFromOffset();
+});
+$("#opOpenDate").addEventListener("change",recalcModalExpFromOffset);
+$("#opOpenTime").addEventListener("change",recalcModalExpFromOffset);
+$("#opExpDate").addEventListener("input",()=>{
+  modalOffset={hours:0,days:0};
+  $$("#opModalPresets .preset-pill").forEach(p=>p.classList.remove("active"));
+});
+$("#opExpTime").addEventListener("input",()=>{
+  modalOffset={hours:0,days:0};
+  $$("#opModalPresets .preset-pill").forEach(p=>p.classList.remove("active"));
+});
+
+$("#dlg").addEventListener("change",e=>{
+  const el=e.target.closest("[data-pref]");
+  if(!el)return;
+  const k=el.dataset.pref;
+  PREF[k]=el.type==="checkbox"?el.checked:(isNaN(el.value)||el.value===""?el.value:Number(el.value));
+  savePref();
+  if(k==="soundType"||k==="soundVol")beep("info");
+});
+
+$("#customAudioFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    MEM_CUSTOM_AUDIO=r.result;
+    W("custom_audio_data",r.result);
+    W("custom_audio_name",f.name);
+    g("customAudioName").textContent="✓ "+f.name;
+    beep("info");
+  };
+  r.readAsDataURL(f);
+});
+
+$("#dlg").addEventListener("click",e=>{if(e.target===e.currentTarget){if(!g("expDlg").open)stopExpiredAlarm();e.currentTarget.close()}});
+$("#expDlg").addEventListener("close",stopExpiredAlarm);
+$("#camDlg").addEventListener("close",stopCamStream);
+$("#fl").addEventListener("submit",e=>{e.preventDefault();login()});
+$("#ls").addEventListener("change",e=>{
+  if(e.target.matches("input[type=number]")){setQty(e.target.dataset.row,e.target.value);return}
+  if(e.target.matches("input[data-sel]")){
+    const r=String(e.target.dataset.sel);
+    e.target.checked?SEL.add(r):SEL.delete(r);
+    updateBatchBar();
+    const tr=e.target.closest("tr");if(tr)tr.classList.toggle("is-sel",e.target.checked);
+  }
+});
+$("#selAllChk").addEventListener("change",e=>{
+  const vis=getVisibleItems().map(i=>String(i.row));
+  if(e.target.checked)vis.forEach(r=>SEL.add(r));else vis.forEach(r=>SEL.delete(r));
+  renderStore();
+});
+let sqT;
+$("#sq").addEventListener("input",e=>{clearTimeout(sqT);sqT=setTimeout(()=>{searchQ=e.target.value.trim();renderStore()},120)});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    const panel=g("notifPanel");if(panel&&!panel.classList.contains("hide"))panel.classList.add("hide");
+    if(g("camDlg")?.open)closeScanner();
+    if(g("openPkgDlg")?.open)g("openPkgDlg").close();
+    if(g("expDlg")?.open){stopExpiredAlarm();g("expDlg").close();}
+  }
+  if(e.target.matches("input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="/"&&!g("vs").classList.contains("hide")){e.preventDefault();g("sq")?.focus()}
+  if((e.key==="n"||e.key==="N")&&!g("vs").classList.contains("hide")){e.preventDefault();g("in")?.focus()}
+});
+
+setInterval(()=>{
+  if(!S||!STORE||g("vs").classList.contains("hide"))return;
+  renderStore();
+  checkExpiredPopup(STORE,false);
+},30000);
+
+initDynamicManifest();
+initBackgroundServiceWorker();
+initBackgroundWorkerTimer();
+applyPrefs();
+applyTheme(P("th")||"hl");
+applyLang();
+
+(function restoreSession(){
+  const saved=SP("hsd_sess");
+  if(saved&&saved.token){
+    S=saved;
+    g("vl").classList.add("hide");
+    g("va").classList.remove("hide");
+    syncSessionToSW();
+    manageWakeLock();
+    S.role==="admin"?showAdmin():openStore(S.code,false);
+    setTimeout(()=>runBackgroundExpiryCheck(),1500);
+  }
+})();
+</script>
+</body>
+</html>

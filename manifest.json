@@ -1,0 +1,25 @@
+{
+  "name": "Highlands Coffee · Check HSD",
+  "short_name": "Highlands HSD",
+  "description": "Kiểm tra hạn sử dụng nguyên liệu & bao bì đã khui Highlands Coffee",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f1ea",
+  "theme_color": "#a6192e",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
