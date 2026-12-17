@@ -540,13 +540,13 @@ footer.copy b{color:var(--ink);font-weight:700}
     </div>
     <div class="preset-row">
       <span class="preset-lbl" data-i="byDay"></span>
-      <button type="button" class="preset-pill" data-odays="1">+1N</button>
-      <button type="button" class="preset-pill" data-odays="2">+2N</button>
-      <button type="button" class="preset-pill active" data-odays="3">+3N</button>
-      <button type="button" class="preset-pill" data-odays="5">+5N</button>
-      <button type="button" class="preset-pill" data-odays="7">+7N</button>
-      <button type="button" class="preset-pill" data-odays="14">+14N</button>
-      <button type="button" class="preset-pill" data-odays="30">+30N</button>
+      <button type="button" class="preset-pill" data-odays="1">1 ngày</button>
+      <button type="button" class="preset-pill" data-odays="2">2 ngày</button>
+      <button type="button" class="preset-pill active" data-odays="3">3 ngày</button>
+      <button type="button" class="preset-pill" data-odays="5">5 ngày</button>
+      <button type="button" class="preset-pill" data-odays="7">7 ngày</button>
+      <button type="button" class="preset-pill" data-odays="14">14 ngày</button>
+      <button type="button" class="preset-pill" data-odays="30">30 ngày</button>
     </div>
   </div>
 
@@ -721,13 +721,13 @@ footer.copy b{color:var(--ink);font-weight:700}
               </div>
               <div class="preset-row">
                 <span class="preset-lbl" data-i="byDay"></span>
-                <button type="button" class="preset-pill" data-fdays="1">+1N</button>
-                <button type="button" class="preset-pill" data-fdays="2">+2N</button>
-                <button type="button" class="preset-pill" data-fdays="3">+3N</button>
-                <button type="button" class="preset-pill" data-fdays="5">+5N</button>
-                <button type="button" class="preset-pill" data-fdays="7">+7N</button>
-                <button type="button" class="preset-pill" data-fdays="14">+14N</button>
-                <button type="button" class="preset-pill" data-fdays="30">+30N</button>
+                <button type="button" class="preset-pill" data-fdays="1">1 ngày</button>
+                <button type="button" class="preset-pill" data-fdays="2">2 ngày</button>
+                <button type="button" class="preset-pill" data-fdays="3">3 ngày</button>
+                <button type="button" class="preset-pill" data-fdays="5">5 ngày</button>
+                <button type="button" class="preset-pill" data-fdays="7">7 ngày</button>
+                <button type="button" class="preset-pill" data-fdays="14">14 ngày</button>
+                <button type="button" class="preset-pill" data-fdays="30">30 ngày</button>
               </div>
             </div>
           </div>
@@ -1070,7 +1070,7 @@ async function runBackgroundExpiryCheck(){
       if(!g("vd").classList.contains("hide")&&S.role==="admin"){
         const r=await call("getAdmin",S.token);
         ADMIN=r.list||[];MASTER=r.masterList||[];DM_EMAIL=r.dmEmail||"";LAST_DM_MAIL=r.lastDmMail||"";WARN_DAYS=r.warnDays||3;
-        W("cache_admin_v3",JSON.stringify(r));
+        W("cache_admin_v4",JSON.stringify(r));
         renderAdmin();
         const warnStores=ADMIN.filter(x=>x.expired>0||x.soon>0);
         if(warnStores.length){
@@ -1085,7 +1085,7 @@ async function runBackgroundExpiryCheck(){
       }else if(STORE&&CUR&&CUR!=="admin"){
         const fresh=await call("getStore",S.token,CUR);
         STORE=fresh;
-        W("cache_store_"+CUR,JSON.stringify(fresh));
+        W("cache_store_v4_"+CUR,JSON.stringify(fresh));
         renderStore();
         checkExpiredPopup(STORE,false);
       }
@@ -1133,7 +1133,7 @@ function setupAutoRefresh(){
       showAdmin(true);
     }else if(STORE&&!g("vs").classList.contains("hide")){
       call("getStore",S.token,CUR).then(r=>{
-        STORE=r;W("cache_store_"+CUR,JSON.stringify(r));
+        STORE=r;W("cache_store_v4_"+CUR,JSON.stringify(r));
         renderStore();
         checkExpiredPopup(STORE,false);
       }).catch(()=>{});
@@ -1151,7 +1151,7 @@ vi:{
   kTotal:"Tổng danh mục",kOpened:"Đã khui (HSD phụ)",kOpenedSub:"Bao bì đang mở nắp",kSoon:"Sắp hết hạn",kSoonSub:"Cần ưu tiên xử lý",kExp:"Đã hết hạn",kExpSub:"Cần loại bỏ ngay",kStores:"Cửa hàng",
   modeSealed:"Nguyên kiện (HSD gốc)",modeOpened:"Đã khui (HSD phụ)",
   name:"Tên nguyên liệu / sản phẩm",phName:"Chọn hoặc nhập tên...",exp:"Ngày hết hạn",expOpened:"Ngày HSD phụ",expDateCol:"Ngày HSD",expTimeCol:"Giờ HSD",
-  openedAtLbl:"Thời điểm khui (Ngày & Giờ)",quickShelfLbl:"Tính nhanh HSD phụ (hoặc sửa tay Ngày/Giờ):",byHour:"Theo giờ:",byDay:"Theo ngày:",
+  openedAtLbl:"Thời điểm khui (Ngày & Giờ)",quickShelfLbl:"Tính nhanh HSD phụ (ngày bắt đầu tính là ngày 1; 3 ngày = ngày bắt đầu + 2):",byHour:"Theo giờ:",byDay:"Theo ngày:",
   manualEditHint:"Có thể điều chỉnh tay Ngày HSD & Giờ HSD bên dưới:",
   qty:"Số lượng",add:"Ghi nhận",
   tabAll:"Tất cả",tabSealed:"Nguyên kiện",tabOpened:"Đã khui (HSD phụ)",
@@ -1222,7 +1222,7 @@ en:{
   kTotal:"Total items",kOpened:"Opened (2nd HSD)",kOpenedSub:"Opened packages",kSoon:"Expiring soon",kSoonSub:"Use soon (FIFO)",kExp:"Expired",kExpSub:"Discard immediately",kStores:"Stores",
   modeSealed:"Sealed (Primary HSD)",modeOpened:"Opened (Secondary HSD)",
   name:"Ingredient / product",phName:"Pick or type a name...",exp:"Expiry date",expOpened:"Secondary expiry date",expDateCol:"Expiry Date",expTimeCol:"Expiry Time",
-  openedAtLbl:"Opened at (Date & Time)",quickShelfLbl:"Quick shelf-life (or edit Date/Time manually):",byHour:"By hour:",byDay:"By day:",
+  openedAtLbl:"Opened at (Date & Time)",quickShelfLbl:"Quick shelf-life (start date counts as day 1; 3 days = start date + 2):",byHour:"By hour:",byDay:"By day:",
   manualEditHint:"You can manually adjust Expiry Date & Expiry Time below:",
   qty:"Quantity",add:"Log item",
   tabAll:"All",tabSealed:"Sealed",tabOpened:"Opened (2nd HSD)",
@@ -1702,7 +1702,7 @@ async function showAdmin(silentPoll=false){
   CUR="admin";show("vd");g("bb").classList.add("hide");head();renderNotifications();
   if(!ADMIN.length){
     try{
-      const cached=JSON.parse(P("cache_admin_v3")||"null");
+      const cached=JSON.parse(P("cache_admin_v4")||"null");
       if(cached){
         ADMIN=cached.list||[];
         MASTER=cached.masterList||[];
@@ -1720,7 +1720,7 @@ async function showAdmin(silentPoll=false){
     DM_EMAIL=r.dmEmail||"";
     LAST_DM_MAIL=r.lastDmMail||"";
     WARN_DAYS=r.warnDays||3;
-    W("cache_admin_v3",JSON.stringify(r));
+    W("cache_admin_v4",JSON.stringify(r));
     ADMIN.forEach(x=>{
       if(x.expired>0)pushNotif("exp",`${x.name} (${x.code}): ${x.expired} SP đã hết hạn`,`adm-exp-${x.code}-${x.expired}`);
       if(x.soon>0)pushNotif("soon",`${x.name} (${x.code}): ${x.soon} SP sắp hết hạn`,`adm-soon-${x.code}-${x.soon}`);
@@ -1861,7 +1861,8 @@ function recalcFormExpFromOffset(){
   const baseT=g("iot").value||p.time;
   g("io").value=baseD;
   g("iot").value=baseT;
-  const res=addOffsetDT(baseD,baseT,formOffset.hours,formOffset.days);
+  const inclusiveDays=formOffset.days>0?formOffset.days-1:0;
+  const res=addOffsetDT(baseD,baseT,formOffset.hours,inclusiveDays);
   g("ie").value=res.iso;
   g("iet").value=res.time;
 }
@@ -1872,7 +1873,7 @@ async function openStore(code,adm){
 
   if(!STORE){
     try{
-      const cached=JSON.parse(P("cache_store_"+code)||"null");
+      const cached=JSON.parse(P("cache_store_v4_"+code)||"null");
       if(cached&&cached.store)STORE=cached;
     }catch(e){}
   }
@@ -1885,7 +1886,7 @@ async function openStore(code,adm){
   try{
     const fresh=await call("getStore",S.token,code);
     STORE=fresh;
-    W("cache_store_"+code,JSON.stringify(fresh));
+    W("cache_store_v4_"+code,JSON.stringify(fresh));
     syncDailyExpiryNotifs(STORE.items);
     renderStore();head();
     const exp=STORE.items.filter(i=>computeLiveTiming(i).minsLeft<0).length;
@@ -2016,7 +2017,7 @@ function updateBatchBar(){
 function applyNewItems(newItems){
   if(!STORE||!Array.isArray(newItems))return;
   STORE.items=newItems;
-  W("cache_store_"+CUR,JSON.stringify(STORE));
+  W("cache_store_v4_"+CUR,JSON.stringify(STORE));
   renderStore();
   checkExpiredPopup(STORE,false);
 }
@@ -2083,7 +2084,8 @@ function recalcModalExpFromOffset(){
   const p=nowParts();
   const baseD=g("opOpenDate").value||p.iso;
   const baseT=g("opOpenTime").value||p.time;
-  const res=addOffsetDT(baseD,baseT,modalOffset.hours,modalOffset.days);
+  const inclusiveDays=modalOffset.days>0?modalOffset.days-1:0;
+  const res=addOffsetDT(baseD,baseT,modalOffset.hours,inclusiveDays);
   g("opExpDate").value=res.iso;
   g("opExpTime").value=res.time;
 }
