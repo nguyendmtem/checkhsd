@@ -1738,7 +1738,7 @@ async function call(action,...payload){
     const d=await res.json();if(!d.success)throw new Error(d.error);return d.data;
   }catch(err){
     const msg=String(err&&err.message||err);
-    if(S&&/hết hạn đăng nhập|không hợp lệ|unauthorized|invalid token/i.test(msg)){logout();}
+    if(S&&/Phiên đăng nhập|hết hạn đăng nhập|unauthorized|invalid token/i.test(msg)){logout();}
     if(typeof google==="undefined")toast(msg,false);
     throw err;
   }finally{
