@@ -13,6 +13,25 @@
 <link rel="manifest" href="manifest.json" id="pwaManifest">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="dns-prefetch" href="https://script.google.com">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.__hsdOneSignalReady = new Promise(function(resolve, reject) {
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      try {
+        await OneSignal.init({
+          appId: "52bf00c8-6fe1-4a67-ac85-da48593dc6a8",
+          serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+          serviceWorkerParam: { scope: "/push/onesignal/" }
+        });
+        window.__hsdOneSignal = OneSignal;
+        resolve(OneSignal);
+      } catch (err) {
+        reject(err);
+      }
+    });
+  });
+</script>
 <title>Highlands · HSD</title>
 <script>try{var h=document.documentElement;h.dataset.theme=localStorage.th||"hl";h.lang=localStorage.lg||"vi"}catch(e){}</script>
 <style>
@@ -854,6 +873,24 @@ const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 let S,CUR,STORE,ADMIN=[],MASTER=[],DM_EMAIL="",LAST_DM_MAIL="",WARN_DAYS=3,LG=P("lg")||"vi";
 let ADMIN_ONLY_WARN=false,DM_BANNER_DISMISSED=false,LAST_ADMIN_NOTIF_SIG="";
 
+function oneSignalExternalId(session){
+  if(!session)return "";
+  return session.role==="admin"?"hsd_admin":"hsd_store_"+String(session.code||"").replace(/\D/g,"");
+}
+async function syncOneSignalIdentity(session){
+  if(!session||!session.token)return;
+  try{
+    const OS=await window.__hsdOneSignalReady;
+    await OS.login(oneSignalExternalId(session));
+  }catch(err){console.warn("OneSignal identity sync failed",err)}
+}
+async function disconnectOneSignalIdentity(){
+  try{
+    const OS=await window.__hsdOneSignalReady;
+    await OS.logout();
+  }catch(err){console.warn("OneSignal logout failed",err)}
+}
+
 function nowParts(){
   const d=new Date();
   const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -981,9 +1018,9 @@ function updateSysNotifUI(){
   }
   const perm=Notification.permission;
   if(perm==="granted"){
-    stEl.textContent=t("sysPermGranted");
+    stEl.textContent="Đã được trình duyệt cho phép. Nhấn Đồng bộ Push để liên kết tài khoản OneSignal.";
     stEl.style.color="var(--ok)";
-    if(btn)btn.classList.add("hide");
+    if(btn){btn.classList.remove("hide");btn.textContent="Đồng bộ Push";}
   }else if(perm==="denied"){
     stEl.textContent=t("sysPermDenied");
     stEl.style.color="var(--bd)";
@@ -991,22 +1028,30 @@ function updateSysNotifUI(){
   }else{
     stEl.textContent=t("sysPermDefault");
     stEl.style.color="var(--wn)";
-    if(btn)btn.classList.remove("hide");
+    if(btn){btn.classList.remove("hide");btn.textContent="Bật Push";}
   }
 }
 
 async function requestSystemNotificationPermission(silent=false){
-  if(!("Notification" in window))return false;
-  if(Notification.permission==="granted"){updateSysNotifUI();return true;}
+  if(!S||!S.token){updateSysNotifUI();return false;}
+  if(!("Notification" in window)){updateSysNotifUI();return false;}
   if(Notification.permission==="denied"){updateSysNotifUI();return false;}
   try{
-    const res=await Notification.requestPermission();
-    updateSysNotifUI();
-    if(res==="granted"&&!silent){
-      sendSystemNotification("Highlands Coffee · Check HSD",t("sysPermGranted"),"perm-ok");
+    const OS=await window.__hsdOneSignalReady;
+    await OS.login(oneSignalExternalId(S));
+    const granted=await OS.Notifications.requestPermission();
+    if(granted&&OS.User&&OS.User.PushSubscription&&typeof OS.User.PushSubscription.optIn==="function"){
+      await OS.User.PushSubscription.optIn();
     }
-    return res==="granted";
-  }catch(e){return false}
+    updateSysNotifUI();
+    if(granted&&!silent)appNotif(t("sysPermGranted"),"OneSignal · Push","success");
+    return !!granted;
+  }catch(e){
+    console.warn("OneSignal permission request failed",e);
+    updateSysNotifUI();
+    if(!silent)appNotif("Chưa bật được thông báo", "Vui lòng tải lại trang và thử lại.", "warn");
+    return false;
+  }
 }
 
 function sendSystemNotification(title,body,tag="hsd-alert"){
@@ -1658,17 +1703,19 @@ async function login(){
     S=await call("login",g("u").value.trim(),g("p").value);
     SW("hsd_sess",S);
     syncSessionToSW();
+    syncOneSignalIdentity(S);
     ALERTED_EXP_KEYS.clear();
     LAST_ADMIN_NOTIF_SIG="";
     DM_BANNER_DISMISSED=false;
     g("vl").classList.add("hide");g("va").classList.remove("hide");
     appNotif(t("okT"),t("login")+" ✓","success");
-    requestSystemNotificationPermission(true);
+    updateSysNotifUI();
     manageWakeLock();
     S.role==="admin"?showAdmin():openStore(S.code,false);
   }catch(e){S=null}finally{b.disabled=false}
 }
 function logout(){
+  disconnectOneSignalIdentity();
   stopExpiredAlarm();
   S=CUR=STORE=null;ADMIN=[];ALERTED_EXP_KEYS.clear();LAST_ADMIN_NOTIF_SIG="";
   SW("hsd_sess",null);
@@ -2641,6 +2688,7 @@ applyLang();
     g("vl").classList.add("hide");
     g("va").classList.remove("hide");
     syncSessionToSW();
+    syncOneSignalIdentity(S);
     manageWakeLock();
     S.role==="admin"?showAdmin():openStore(S.code,false);
     setTimeout(()=>runBackgroundExpiryCheck(),1500);
