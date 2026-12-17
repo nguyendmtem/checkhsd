@@ -1807,7 +1807,7 @@ async function login(){
     updateSysNotifUI();
     manageWakeLock();
     S.role==="admin"?showAdmin():openStore(S.code,false);
-  }catch(e){S=null}finally{b.disabled=false}
+  }catch(e){S=null;toast(String(e&&e.message||e),false)}finally{b.disabled=false}
 }
 function logout(){
   const tokenToRevoke=S&&S.token;
@@ -2038,7 +2038,7 @@ async function openStore(code,adm){
     checkExpiredPopup(STORE,false);
     if(exp>0)appNotif(t("nExpTitle"),t("notifSummaryExp",exp),"error",{dur:6500,silent:true});
     else if(soon>0)appNotif(t("nSoonTitle"),t("notifSummarySoon",soon),"warn",{dur:5000});
-  }catch(e){}
+  }catch(e){toast(String(e&&e.message||e),false)}
 }
 
 function getVisibleItems(){
