@@ -68,7 +68,7 @@ select{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--ln);bord
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ===== HEADER & SYNC BADGE ===== */
-header{position:sticky;top:0;z-index:20;background:var(--hd);color:var(--hdx);box-shadow:0 2px 10px rgba(0,0,0,.12);padding-top:env(safe-area-inset-top,0px)}
+header{position:sticky;top:0;z-index:20;background:var(--hd);color:var(--hdx);box-shadow:0 2px 10px rgba(0,0,0,.12);padding-top:0}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
 h1{margin:0;font:700 1.15rem var(--fh);letter-spacing:.3px;display:flex;align-items:center;gap:8px}
@@ -376,7 +376,7 @@ html,body{margin:0!important;padding:0!important;min-height:100%;width:100%;over
 body{display:block!important;background:var(--bg)}
 #va.hide{display:none!important}
 #va:not(.hide){display:block!important;position:relative!important;inset:auto!important;margin:0!important;padding:0!important;min-height:0!important;transform:none!important}
-#va>header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;z-index:30!important;margin:0!important;padding-top:env(safe-area-inset-top,0px)!important;transform:none!important}
+#va>header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;z-index:30!important;margin:0!important;padding-top:0!important;transform:none!important}
 #va>main{display:block!important;position:relative!important;margin:0 auto!important;top:auto!important;transform:none!important}
 #vl.hide{display:none!important}
 #anst{pointer-events:none}
@@ -396,7 +396,7 @@ input,select,textarea{font-size:16px;max-width:100%}
   html{font-size:14px;scroll-padding-top:68px}
   body{padding:0 0 env(safe-area-inset-bottom,0px)!important}
   #va:not(.hide){width:100%;min-height:100dvh}
-  #va>header{width:100%;padding-top:env(safe-area-inset-top,0px)!important}
+  #va>header{width:100%;padding-top:0!important}
   #va>header .w{width:100%;max-width:none;min-height:60px;margin:0;padding:8px 12px!important;gap:8px}
   #va>header .w>div:first-child{min-width:0;flex:1}
   #va>header h1{font-size:1rem;line-height:1.2;display:flex;flex-wrap:wrap;gap:4px}
@@ -462,6 +462,34 @@ input,select,textarea{font-size:16px;max-width:100%}
   .k-card b{font-size:1.2rem}
   .dm-banner{padding:10px!important}
 }
+
+
+/* ===== HIGHLANDS COMPACT DASHBOARD REFRESH ===== */
+#va>header{top:0!important;margin:0!important;padding:0!important;border:0!important}
+#va>header .w{min-height:60px!important;padding:8px 16px!important}
+.brand-lockup{min-width:0;flex:1}
+.brand-lockup h1{font-size:1rem;line-height:1.15;letter-spacing:.55px;gap:6px;white-space:nowrap}
+.brand-name{font-weight:850}.brand-sep{opacity:.65}.brand-desc{font-weight:600;opacity:.92;letter-spacing:0}
+.store-context{display:flex;align-items:center;gap:8px;min-height:42px;margin:12px 0 8px;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);box-shadow:0 1px 4px rgba(0,0,0,.025);font-size:.84rem;flex-wrap:wrap}
+.store-context-mark{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 13%,transparent);flex:none}
+#ti{font-weight:800;color:var(--ink)}#sub{color:var(--mut);font-size:.78rem}
+.store-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--wn) 35%,var(--ln));border-left:4px solid var(--wn);border-radius:12px;background:color-mix(in srgb,var(--wn) 8%,var(--sf));font-size:.86rem}
+.store-alert.danger{border-color:color-mix(in srgb,var(--bd) 38%,var(--ln));border-left-color:var(--bd);background:color-mix(in srgb,var(--bd) 7%,var(--sf))}
+.store-alert-copy{min-width:0;display:grid;gap:2px}.store-alert-copy strong{font-size:.9rem}.store-alert-copy span{color:var(--mut);font-size:.78rem}.store-alert .btn{flex:none}
+.k{margin:10px 0 14px;gap:9px}.k-card{border-radius:13px;border-top:3px solid var(--ln);padding:12px 14px}
+.k-card.op2{border-top-color:var(--op)}.k-card.w2{border-top-color:var(--wn)}.k-card.b2{border-top-color:var(--bd)}
+.c{border-radius:14px;box-shadow:0 2px 10px rgba(58,34,24,.035)}.type-tabs{gap:7px}.type-tab{border-radius:10px}
+.floating-add{position:fixed;z-index:25;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ac);color:#fff;font-weight:800;box-shadow:0 8px 22px rgba(80,15,25,.28);cursor:pointer}
+.floating-add:hover{filter:brightness(1.08);transform:translateY(-1px)}.floating-plus{font-size:1.35rem;line-height:1}
+@media(max-width:740px){
+ #va>header .w{min-height:58px!important;padding:7px 10px!important;gap:7px}.brand-lockup h1{font-size:.9rem;gap:4px;letter-spacing:.25px}
+ #va>header .bar{gap:4px}#va>header .btn.sq{width:34px;min-width:34px;height:34px;min-height:34px}
+ #va>main.w{padding-top:8px!important;padding-bottom:86px!important}.store-context{margin:8px 0 7px;min-height:38px;padding:8px 10px;gap:6px}
+ .store-alert{padding:10px;align-items:flex-start;margin:7px 0 9px}.store-alert .btn{min-height:34px;padding:0 9px;font-size:.76rem}
+ .k{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 10px}.k-card{padding:10px;border-radius:11px}.k-card b{font-size:1.35rem}
+ .floating-add{right:14px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:46px;padding:0 16px}
+}
+@media(max-width:360px){.brand-lockup h1{font-size:.82rem}.brand-desc{font-size:.78rem}}
 
 </style>
 </head>
@@ -733,10 +761,8 @@ input,select,textarea{font-size:16px;max-width:100%}
 <div id="va" class="hide">
   <header>
     <div class="w">
-      <div>
-        <h1>Highlands Coffee <span class="sync-pill hide" id="syncBadge"><span class="sync-dot"></span><span data-i="syncing"></span></span></h1>
-        <div class="ti" id="ti"></div>
-        <div id="sub"></div>
+      <div class="brand-lockup">
+        <h1><span class="brand-name">HIGHLANDS COFFEE</span><span class="brand-sep">·</span><span class="brand-desc">Quản lý HSD</span><span class="sync-pill hide" id="syncBadge"><span class="sync-dot"></span><span data-i="syncing"></span></span></h1>
       </div>
       <div class="bar">
         <button class="btn hd hide" id="bb" data-act="bk"><svg class="i"><use href="#i-back"/></svg><span data-i="back"></span></button>
@@ -762,6 +788,10 @@ input,select,textarea{font-size:16px;max-width:100%}
   </header>
 
   <main class="w" style="padding-bottom:40px">
+    <div class="store-context hide" id="storeContext" aria-live="polite">
+      <span class="store-context-mark"></span><span id="ti"></span><span id="sub"></span>
+    </div>
+    <div id="storeAlertBanner" class="store-alert hide" role="status" aria-live="polite"></div>
     <!-- STORE VIEW -->
     <section id="vs" class="hide">
       <div class="k">
@@ -951,6 +981,7 @@ input,select,textarea{font-size:16px;max-width:100%}
 
     <footer class="copy">© <span data-i="copyright"></span></footer>
   </main>
+  <button type="button" class="floating-add hide" id="floatingAdd" data-act="scrollAdd"><span class="floating-plus">＋</span><span>Thêm sản phẩm</span></button>
 </div>
 
 <script>
@@ -1738,7 +1769,7 @@ async function call(action,...payload){
     const d=await res.json();if(!d.success)throw new Error(d.error);return d.data;
   }catch(err){
     const msg=String(err&&err.message||err);
-    if(S&&/Phiên đăng nhập|hết hạn đăng nhập|unauthorized|invalid token/i.test(msg)){logout();}
+    if(S&&/hết hạn đăng nhập|không hợp lệ|unauthorized|invalid token/i.test(msg)){logout();}
     if(typeof google==="undefined")toast(msg,false);
     throw err;
   }finally{
@@ -1786,7 +1817,12 @@ const show=id=>["vs","vd"].forEach(v=>g(v).classList.toggle("hide",v!==id));
 function head(){
   const a=!g("vd").classList.contains("hide");
   $("#ti").textContent=a?t("adTitle"):STORE?STORE.store.name:"";
-  $("#sub").textContent=a?t("adSub"):STORE?t("code")+": "+STORE.store.code+(STORE.store.email?" · "+STORE.store.email:""):"";
+  $("#sub").textContent=a?t("adSub"):STORE?t("code")+": "+STORE.store.code:"";
+  const ctx=g("storeContext");
+  if(ctx)ctx.classList.toggle("hide",!a&&!STORE);
+  const fab=g("floatingAdd");
+  if(fab)fab.classList.toggle("hide",a||!STORE);
+  if(a&&g("storeAlertBanner"))g("storeAlertBanner").classList.add("hide");
 }
 
 /* =========================================================
@@ -2062,6 +2098,15 @@ function getVisibleItems(){
   return arr;
 }
 
+function renderStoreAlertBanner(soonCnt,expCnt){
+  const el=g("storeAlertBanner");if(!el)return;
+  if(!soonCnt&&!expCnt){el.classList.add("hide");return;}
+  const danger=expCnt>0;
+  el.className="store-alert"+(danger?" danger":"");
+  el.innerHTML=`<div class="store-alert-copy"><strong>${danger?"Có sản phẩm đã quá hạn":"Có sản phẩm sắp hết hạn"}</strong><span>${expCnt?`${expCnt} sản phẩm quá hạn`:""}${expCnt&&soonCnt?" · ":""}${soonCnt?`${soonCnt} sản phẩm cần ưu tiên sử dụng`:""}</span></div><button type="button" class="btn sm ${danger?"dg":"pri"}" data-act="kpiClick" data-kpi="${danger?"exp":"soon"}">Xem ngay →</button>`;
+  el.classList.remove("hide");
+}
+
 function renderStore(){
   const r=STORE,all=r.items||[];
   const sealedCnt=all.filter(i=>i.type!=="opened").length;
@@ -2074,6 +2119,7 @@ function renderStore(){
   g("k4").textContent=openedCnt;
   g("k2").textContent=soonCnt;
   g("k3").textContent=expCnt;
+  renderStoreAlertBanner(soonCnt,expCnt);
 
   g("cntAll").textContent=all.length;
   g("cntSealed").textContent=sealedCnt;
@@ -2554,6 +2600,7 @@ async function exp(k,all){
 ========================================================= */
 const A={
   set:()=>{syncPrefControls();g("dlg").showModal()},
+  scrollAdd:()=>{const target=g("in");target?.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>target?.focus({preventScroll:true}),350)},
   cl:()=>{if(!g("expDlg").open)stopExpiredAlarm();g("dlg").close()},
   th:b=>applyTheme(b.dataset.th),
   lg:b=>{LG=b.dataset.lg;W("lg",LG);applyLang()},
